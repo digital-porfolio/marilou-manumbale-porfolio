@@ -16,10 +16,10 @@
 :root {
   --black: #111111;
   --dark: #222222;
-  --gray: #777777;
-  --light: #f5f5f5;
-  --white: #ffffff;
+  --gray: #707070;
+  --light-gray: #f5f5f5;
   --border: #e2e2e2;
+  --white: #ffffff;
   --shadow: 0 18px 45px rgba(0,0,0,.10);
 }
 
@@ -45,6 +45,10 @@ a {
 
 button {
   font: inherit;
+}
+
+img {
+  max-width: 100%;
 }
 
 .container {
@@ -184,6 +188,7 @@ header {
 .btn-primary:hover {
   transform: translateY(-4px);
   background: #444;
+  box-shadow: 0 14px 28px rgba(0,0,0,.20);
 }
 
 .btn-outline {
@@ -192,7 +197,8 @@ header {
   color: #222;
 }
 
-.btn-outline:hover {
+.btn-outline:hover,
+.btn-light:hover {
   background: #eee;
   transform: translateY(-3px);
 }
@@ -200,12 +206,7 @@ header {
 .btn-light {
   color: #222;
   background: white;
-  border: 1px solid var(--border);
-}
-
-.btn-light:hover {
-  transform: translateY(-3px);
-  background: #eee;
+  border: 1px solid #ddd;
 }
 
 /* HERO */
@@ -250,7 +251,7 @@ header {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   align-items: center;
-  gap: 65px;
+  gap: 55px;
   position: relative;
   z-index: 1;
 }
@@ -278,7 +279,7 @@ header {
   font-family: 'Playfair Display', serif;
   font-size: clamp(49px, 6vw, 78px);
   line-height: 1.07;
-  color: var(--black);
+  color: #111;
   letter-spacing: -1px;
   margin-bottom: 18px;
 }
@@ -290,7 +291,7 @@ header {
 .hero-role {
   font-size: 14px;
   font-weight: 700;
-  color: #444;
+  color: #333;
   margin-bottom: 17px;
 }
 
@@ -338,50 +339,55 @@ header {
   transform: translateY(-3px);
 }
 
-/* PROFILE PHOTO */
+/* PROFILE PHOTOS */
 
 .hero-image-area {
   position: relative;
   width: 100%;
-  max-width: 390px;
+  max-width: 560px;
   margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px;
 }
 
 .portrait-card {
-  width: 100%;
+  min-width: 0;
   margin: 0;
-  padding: 10px;
-  background: #fff;
+  padding: 9px;
+  background: white;
   border: 1px solid #dedede;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(0,0,0,.13);
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.13);
   overflow: hidden;
   transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .portrait-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 22px 45px rgba(0,0,0,.18);
+  box-shadow: 0 20px 40px rgba(0,0,0,.18);
 }
 
-.profile-photo {
+.portrait-card .profile-photo {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: contain;
   object-position: center;
-  border-radius: 9px;
+  border: 0;
+  border-radius: 8px;
   background: white;
 }
 
 .portrait-card figcaption {
-  padding: 12px 3px 5px;
+  padding: 11px 2px 4px;
   text-align: center;
   color: #333;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: .4px;
+  letter-spacing: .35px;
 }
 
 /* ABOUT */
@@ -411,7 +417,7 @@ header {
 
 .highlight-card {
   padding: 25px;
-  background: #f7f7f7;
+  background: #fafafa;
   border: 1px solid var(--border);
   border-radius: 17px;
   transition: .3s;
@@ -431,7 +437,7 @@ header {
 
 .highlight-card h3 {
   font-size: 13px;
-  color: var(--black);
+  color: #111;
   margin-bottom: 6px;
 }
 
@@ -489,7 +495,7 @@ header {
 
 .experience-card h3 {
   font-family: 'Playfair Display', serif;
-  color: var(--black);
+  color: #111;
   font-size: 18px;
   line-height: 1.4;
 }
@@ -503,7 +509,7 @@ header {
 
 .date {
   background: #eee;
-  color: #333;
+  color: #222;
   padding: 7px 12px;
   border-radius: 30px;
   font-size: 9px;
@@ -520,7 +526,7 @@ header {
   padding: 3px 0;
 }
 
-/* SKILLS */
+/* SKILLS AND LOGOS */
 
 .skills-section {
   background: white;
@@ -549,7 +555,7 @@ header {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .skill-title i {
@@ -564,7 +570,7 @@ header {
 
 .skill-title h3 {
   font-size: 12px;
-  color: var(--black);
+  color: #111;
 }
 
 .tags {
@@ -583,52 +589,48 @@ header {
   font-weight: 600;
 }
 
-/* CRM LOGO SHOWCASE */
+/* BRAND LOGO COLLECTION */
 
-.crm-card {
-  grid-column: span 1;
-}
-
-.crm-logos {
+.logo-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.crm-logo-item {
+.logo-item {
   min-width: 0;
-  min-height: 105px;
+  min-height: 82px;
   padding: 12px 7px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   background: white;
   border: 1px solid #e5e5e5;
-  border-radius: 12px;
+  border-radius: 10px;
   text-align: center;
-  transition: .3s ease;
+  transition: .25s ease;
 }
 
-.crm-logo-item:hover {
-  transform: translateY(-5px);
+.logo-item:hover {
+  transform: translateY(-4px);
   border-color: #999;
-  box-shadow: 0 12px 25px rgba(0,0,0,.09);
+  box-shadow: 0 10px 22px rgba(0,0,0,.08);
 }
 
-.crm-logo-item img {
-  width: 43px;
-  height: 43px;
+.logo-item img {
+  width: 30px;
+  height: 30px;
   object-fit: contain;
-  display: block;
 }
 
-.crm-logo-item span {
+.logo-item span {
+  color: #444;
   font-size: 9px;
   font-weight: 700;
   line-height: 1.3;
-  color: #333;
+  overflow-wrap: anywhere;
 }
 
 /* EDUCATION */
@@ -664,7 +666,7 @@ header {
 
 .education-card h3 {
   font-family: 'Playfair Display', serif;
-  color: var(--black);
+  color: #111;
   font-size: 18px;
   margin-bottom: 5px;
 }
@@ -679,7 +681,7 @@ header {
 .contact-section {
   background:
     radial-gradient(circle at 10% 10%, rgba(0,0,0,.045), transparent 32%),
-    radial-gradient(circle at 90% 90%, rgba(0,0,0,.035), transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(0,0,0,.025), transparent 30%),
     #f8f8f8;
 }
 
@@ -743,7 +745,7 @@ header {
 
 .contact-message h3 {
   font-family: 'Playfair Display', serif;
-  color: var(--black);
+  color: #111;
   font-size: 26px;
   margin-bottom: 12px;
 }
@@ -777,7 +779,7 @@ footer {
 }
 
 .footer-content p {
-  color: #ccc;
+  color: white;
   font-size: 10px;
 }
 
@@ -807,7 +809,7 @@ footer {
   transform: translateY(-3px);
 }
 
-/* WHATSAPP */
+/* WHATSAPP FLOATING BUTTON */
 
 .whatsapp-float {
   position: fixed;
@@ -828,7 +830,7 @@ footer {
 
 .whatsapp-float:hover {
   transform: scale(1.08);
-  background: #444;
+  background: #000;
 }
 
 /* ANIMATIONS */
@@ -857,7 +859,7 @@ footer {
   }
 
   .hero-image-area {
-    max-width: 390px;
+    max-width: 520px;
   }
 
   .skills-grid {
@@ -915,7 +917,20 @@ footer {
     padding: 23px;
   }
 
-  .crm-logos {
+  .hero-image-area {
+    gap: 9px;
+  }
+
+  .portrait-card {
+    padding: 6px;
+    border-radius: 11px;
+  }
+
+  .portrait-card figcaption {
+    font-size: 8px;
+  }
+
+  .logo-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -926,7 +941,7 @@ footer {
 }
 
 @media(max-width: 380px) {
-  .crm-logos {
+  .logo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -949,11 +964,8 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header>
   <div class="container navbar">
-
     <a href="#home" class="brand">Marilou<span>.</span></a>
 
     <button class="menu-toggle" id="menuToggle"
@@ -969,7 +981,6 @@ footer {
       <a href="#education">Education</a>
       <a href="#contact" class="nav-cta">Let's Connect</a>
     </nav>
-
   </div>
 </header>
 
@@ -981,9 +992,8 @@ footer {
   <div class="container hero-grid">
 
     <div class="reveal">
-
       <div class="hero-label">
-        <i class="fa-solid fa-sparkles"></i>
+        <i class="fa-solid fa-star"></i>
         PROFESSIONAL PORTFOLIO
       </div>
 
@@ -1032,24 +1042,37 @@ footer {
            aria-label="Email">
           <i class="fa-solid fa-envelope"></i>
         </a>
-      </div>
 
+        <a class="social-link"
+           href="https://t.me/mary_122116"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+      </div>
     </div>
 
-    <!-- SINGLE BLACK SUIT LAPTOP PHOTO -->
-
     <div class="hero-image-area reveal">
+
+      <figure class="portrait-card">
+        <img
+          src="./marilou-photo2.png"
+          alt="Marilou Manumbale professional profile portrait"
+          class="profile-photo"
+          loading="eager">
+        <figcaption>Professional Profile</figcaption>
+      </figure>
+
       <figure class="portrait-card">
         <img
           src="./marilou-photo3.png"
           alt="Marilou Manumbale holding a laptop"
-          class="profile-photo"
-          loading="eager"
-        >
-        <figcaption>Professional Virtual Assistant</figcaption>
+          class="profile-photo secondary-photo"
+          loading="eager">
+        <figcaption>Virtual Assistant</figcaption>
       </figure>
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -1221,7 +1244,7 @@ footer {
   </div>
 </section>
 
-<!-- SKILLS -->
+<!-- SKILLS AND TOOLS -->
 
 <section class="section skills-section" id="skills">
   <div class="container">
@@ -1236,7 +1259,7 @@ footer {
 
     <div class="skills-grid">
 
-      <!-- ADMINISTRATIVE -->
+      <!-- ADMINISTRATIVE SKILLS -->
 
       <div class="skill-card reveal">
         <div class="skill-title">
@@ -1253,236 +1276,173 @@ footer {
         </div>
       </div>
 
-     
+      <!-- PRODUCTIVITY AND OFFICE TOOLS -->
 
-<!-- PRODUCTIVITY & OFFICE TOOLS -->
+      <div class="skill-card reveal">
+        <div class="skill-title">
+          <i class="fa-solid fa-laptop"></i>
+          <h3>Productivity & Office Tools</h3>
+        </div>
 
-<div class="skill-card reveal">
-  <div class="skill-title">
-    <i class="fa-solid fa-laptop"></i>
-    <h3>Productivity & Office Tools</h3>
-  </div>
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=word.cloud.microsoft&sz=128" alt="Microsoft Word">
+            <span>Word</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=excel.cloud.microsoft&sz=128" alt="Microsoft Excel">
+            <span>Excel</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=outlook.com&sz=128" alt="Outlook">
+            <span>Outlook</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=docs.google.com&sz=128" alt="Google Docs">
+            <span>Google Docs</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128" alt="Google Sheets">
+            <span>Google Sheets</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=drive.google.com&sz=128" alt="Google Drive">
+            <span>Google Drive</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=workspace.google.com&sz=128" alt="Google Workspace">
+            <span>Google Workspace</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128" alt="Canva">
+            <span>Canva</span>
+          </div>
+        </div>
+      </div>
 
-  <div class="crm-logos">
+      <!-- CRM AND BUSINESS SYSTEMS -->
 
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=word.cloud.microsoft&sz=128"
-           alt="Microsoft Word" loading="lazy">
-      <span>Microsoft Word</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=excel.cloud.microsoft&sz=128"
-           alt="Microsoft Excel" loading="lazy">
-      <span>Microsoft Excel</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=outlook.com&sz=128"
-           alt="Microsoft Outlook" loading="lazy">
-      <span>Outlook</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=docs.google.com&sz=128"
-           alt="Google Docs" loading="lazy">
-      <span>Google Docs</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128"
-           alt="Google Sheets" loading="lazy">
-      <span>Google Sheets</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=drive.google.com&sz=128"
-           alt="Google Drive" loading="lazy">
-      <span>Google Drive</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=workspace.google.com&sz=128"
-           alt="Google Workspace" loading="lazy">
-      <span>Google Workspace</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128"
-           alt="Canva" loading="lazy">
-      <span>Canva</span>
-    </div>
-
-  </div>
-</div>
-
-
-
-      <!-- CRM LOGO SHOWCASE -->
-
-      <div class="skill-card crm-card reveal">
+      <div class="skill-card reveal">
         <div class="skill-title">
           <i class="fa-solid fa-database"></i>
           <h3>CRM & Business Systems</h3>
         </div>
 
-        <div class="crm-logos">
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=hubspot.com&sz=128"
-                 alt="HubSpot logo" loading="lazy">
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=hubspot.com&sz=128" alt="HubSpot">
             <span>HubSpot</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=propertyme.com&sz=128"
-                 alt="PropertyMe logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=propertyme.com&sz=128" alt="PropertyMe">
             <span>PropertyMe</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=vaultre.com.au&sz=128"
-                 alt="VaultRE logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=vaultre.com.au&sz=128" alt="VaultRE">
             <span>VaultRE</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=ignite.realestate.com.au&sz=128"
-                 alt="Ignite logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=ignite.com&sz=128" alt="Ignite">
             <span>Ignite</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=inspectionexpress.com.au&sz=128"
-                 alt="Inspection Express logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=inspectionexpress.com&sz=128" alt="Inspection Express">
             <span>Inspection Express</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=yardi.com&sz=128"
-                 alt="Yardi logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=yardi.com&sz=128" alt="Yardi">
             <span>Yardi</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=monday.com&sz=128"
-                 alt="Monday.com logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=monday.com&sz=128" alt="Monday.com">
             <span>Monday.com</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=zendesk.com&sz=128"
-                 alt="Zendesk logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=zendesk.com&sz=128" alt="Zendesk">
             <span>Zendesk</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=freshdesk.com&sz=128"
-                 alt="Freshdesk logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=freshdesk.com&sz=128" alt="Freshdesk">
             <span>Freshdesk</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=clickup.com&sz=128"
-                 alt="ClickUp logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=clickup.com&sz=128" alt="ClickUp">
             <span>ClickUp</span>
           </div>
-
-          <div class="crm-logo-item">
-            <img src="https://www.google.com/s2/favicons?domain=asana.com&sz=128"
-                 alt="Asana logo" loading="lazy">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=asana.com&sz=128" alt="Asana">
             <span>Asana</span>
           </div>
-
         </div>
       </div>
 
-      
-<!-- PROJECT & COMMUNICATION TOOLS -->
+      <!-- PROJECT AND COMMUNICATION TOOLS -->
 
-<div class="skill-card reveal">
-  <div class="skill-title">
-    <i class="fa-solid fa-comments"></i>
-    <h3>Project & Communication Tools</h3>
+      <div class="skill-card reveal">
+        <div class="skill-title">
+          <i class="fa-solid fa-comments"></i>
+          <h3>Project & Communication Tools</h3>
+        </div>
+
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=zoom.us&sz=128" alt="Zoom">
+            <span>Zoom</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=teams.microsoft.com&sz=128" alt="Microsoft Teams">
+            <span>Microsoft Teams</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="Slack">
+            <span>Slack</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=discord.com&sz=128" alt="Discord">
+            <span>Discord</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEDULING -->
+
+      <div class="skill-card reveal">
+        <div class="skill-title">
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>Scheduling</h3>
+        </div>
+
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=calendly.com&sz=128" alt="Calendly">
+            <span>Calendly</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTATION -->
+
+      <div class="skill-card reveal">
+        <div class="skill-title">
+          <i class="fa-solid fa-folder-open"></i>
+          <h3>Documentation</h3>
+        </div>
+
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=docusign.com&sz=128" alt="DocuSign">
+            <span>DocuSign</span>
+          </div>
+          <div class="logo-item">
+            <img src="https://www.google.com/s2/favicons?domain=dropbox.com&sz=128" alt="Dropbox">
+            <span>Dropbox</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
-
-  <div class="crm-logos">
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/zoom/2D8CFF"
-           alt="Zoom logo" loading="lazy">
-      <span>Zoom</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/microsoftteams/6264A7"
-           alt="Microsoft Teams logo" loading="lazy">
-      <span>Microsoft Teams</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/slack/4A154B"
-           alt="Slack logo" loading="lazy">
-      <span>Slack</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/discord/5865F2"
-           alt="Discord logo" loading="lazy">
-      <span>Discord</span>
-    </div>
-
-  </div>
-</div>
-
-
-      
-<!-- SCHEDULING TOOLS -->
-
-<div class="skill-card reveal">
-  <div class="skill-title">
-    <i class="fa-solid fa-calendar-check"></i>
-    <h3>Scheduling</h3>
-  </div>
-
-  <div class="crm-logos">
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/calendly/006BFF"
-           alt="Calendly logo" loading="lazy">
-      <span>Calendly</span>
-    </div>
-
-  </div>
-</div>
-
-
-      
-<!-- DOCUMENTATION TOOLS -->
-
-<div class="skill-card reveal">
-  <div class="skill-title">
-    <i class="fa-solid fa-folder-open"></i>
-    <h3>Documentation</h3>
-  </div>
-
-  <div class="crm-logos">
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/docusign/000000"
-           alt="DocuSign logo" loading="lazy">
-      <span>DocuSign</span>
-    </div>
-
-    <div class="crm-logo-item">
-      <img src="https://cdn.simpleicons.org/dropbox/0061FF"
-           alt="Dropbox logo" loading="lazy">
-      <span>Dropbox</span>
-    </div>
-
-  </div>
-</div>
-
+</section>
 
 <!-- EDUCATION -->
 
@@ -1498,7 +1458,6 @@ footer {
       <div class="education-icon">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
-
       <div>
         <h3>Bachelor of Science in Information Management</h3>
         <p>Adamson University · Ermita, Manila</p>
@@ -1541,6 +1500,27 @@ footer {
           <div>
             <small>Phone Number</small>
             <a href="tel:+639276605373">+63 927 660 5373</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-brands fa-viber"></i>
+          <div>
+            <small>Viber</small>
+            <a href="viber://chat?number=%2B639276605373">
+              +63 927 660 5373
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-brands fa-telegram"></i>
+          <div>
+            <small>Telegram</small>
+            <a href="https://t.me/mary_122116"
+               target="_blank" rel="noopener noreferrer">
+              @mary_122116
+            </a>
           </div>
         </div>
 
@@ -1617,6 +1597,7 @@ footer {
     <p>Designed with elegance and professionalism.</p>
 
     <div class="footer-social">
+
       <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
          target="_blank" rel="noopener noreferrer"
          aria-label="LinkedIn">
@@ -1627,8 +1608,14 @@ footer {
          aria-label="Email">
         <i class="fa-solid fa-envelope"></i>
       </a>
-    </div>
 
+      <a href="https://t.me/mary_122116"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Telegram">
+        <i class="fa-brands fa-telegram"></i>
+      </a>
+
+    </div>
   </div>
 </footer>
 
@@ -1641,8 +1628,6 @@ footer {
    aria-label="Contact on WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
-
-<!-- JAVASCRIPT -->
 
 <script>
 
