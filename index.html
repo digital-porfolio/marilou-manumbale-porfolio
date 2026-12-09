@@ -9,1440 +9,470 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
   --black:#111;
   --dark:#222;
-  --gray:#666;
-  --light-gray:#f5f5f5;
-  --border:#e3e3e3;
+  --gray:#707070;
+  --light:#f5f5f5;
   --white:#fff;
+  --border:#e2e2e2;
   --shadow:0 18px 45px rgba(0,0,0,.09);
 }
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
-
-body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--dark);
-  background:var(--white);
-  line-height:1.7;
-  overflow-x:hidden;
-}
-
-a {
-  color:inherit;
-  text-decoration:none;
-}
-
-button {font:inherit;}
-
-.container {
-  width:min(1160px,90%);
-  margin:auto;
-}
-
-section {scroll-margin-top:90px;}
-
-.section {padding:100px 0;}
-
-.eyebrow {
-  text-transform:uppercase;
-  letter-spacing:3px;
-  color:var(--gray);
-  font-size:10px;
-  font-weight:800;
-  margin-bottom:13px;
-}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:48px;
-}
-
-.section-title {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(34px,5vw,48px);
-  line-height:1.2;
-  color:var(--black);
-}
-
-.section-title span {color:#777;}
-
-.section-subtitle {
-  max-width:650px;
-  margin:15px auto 0;
-  font-size:13px;
-  color:var(--gray);
-}
-
-/* NAVIGATION */
-
-header {
-  position:fixed;
-  inset:0 0 auto;
-  z-index:1000;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
-}
-
-.navbar {
-  min-height:78px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.brand {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  font-weight:700;
-  color:var(--black);
-}
-
-.brand span {color:#888;}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:25px;
-}
-
-.nav-links a {
-  font-size:11px;
-  font-weight:700;
-  color:#555;
-  transition:.3s;
-}
-
-.nav-links a:hover {color:#000;}
-
-.nav-links .nav-cta {
-  padding:11px 19px;
-  color:white;
-  background:#111;
-  border-radius:30px;
-}
-
-.nav-links .nav-cta:hover {background:#444;}
-
-.menu-toggle {
-  display:none;
-  border:0;
-  background:transparent;
-  color:#111;
-  font-size:23px;
-  cursor:pointer;
-}
-
-/* BUTTONS */
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:13px 21px;
-  border-radius:30px;
-  font-size:11px;
-  font-weight:700;
-  transition:.3s ease;
-  cursor:pointer;
-}
-
-.btn-primary {
-  color:white;
-  background:#111;
-  box-shadow:0 9px 23px rgba(0,0,0,.16);
-}
-
-.btn-primary:hover {
-  transform:translateY(-4px);
-  background:#444;
-}
-
-.btn-outline {
-  background:white;
-  border:1px solid #333;
-  color:#222;
-}
-
-.btn-outline:hover {
-  background:#eee;
-  transform:translateY(-3px);
-}
-
-.btn-light {
-  color:#222;
-  background:white;
-  border:1px solid #ddd;
-}
-
-.btn-light:hover {
-  transform:translateY(-3px);
-  background:#eee;
-}
-
-/* HERO */
-
-.hero {
-  min-height:100vh;
-  padding:145px 0 95px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 85% 18%,rgba(0,0,0,.055),transparent 29%),
-    radial-gradient(circle at 10% 90%,rgba(0,0,0,.035),transparent 28%),
-    #fff;
-}
-
-.hero::before,
-.hero::after {
-  content:"";
-  position:absolute;
-  border:1px solid rgba(0,0,0,.09);
-  border-radius:50%;
-  pointer-events:none;
-}
-
-.hero::before {
-  width:400px;
-  height:400px;
-  right:-190px;
-  top:100px;
-}
-
-.hero::after {
-  width:250px;
-  height:250px;
-  left:-130px;
-  bottom:20px;
-}
-
-.hero-grid {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:65px;
-  position:relative;
-  z-index:1;
-}
-
-.hero-label {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  padding:9px 16px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:30px;
-  color:#222;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  margin-bottom:24px;
-}
-
-.hero-label i {color:#777;}
-
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(49px,6vw,78px);
-  line-height:1.07;
-  color:#111;
-  letter-spacing:-1px;
-  margin-bottom:18px;
-}
-
-.hero h1 span {color:#777;}
-
-.hero-role {
-  font-size:14px;
-  font-weight:700;
-  color:#333;
-  margin-bottom:17px;
-}
-
-.hero-description {
-  color:#707070;
-  font-size:13px;
-  max-width:570px;
-  margin-bottom:27px;
-}
-
-.hero-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  gap:11px;
-}
-
-.hero-social {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin-top:27px;
-}
-
-.hero-social span {
-  font-size:10px;
-  color:#777;
-  font-weight:700;
-}
-
-.social-link {
-  width:35px;
-  height:35px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#eee;
-  color:#222;
-  border:1px solid #ddd;
-  transition:.3s;
-}
-
-.social-link:hover {
-  background:#111;
-  color:white;
-  transform:translateY(-3px);
-}
-
-/* ONE PROFILE PHOTO ONLY */
-
-.hero-image-area {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  width:100%;
-  max-width:430px;
-  margin:auto;
-}
-
-.portrait-card {
-  width:100%;
-  max-width:370px;
-  margin:0;
-  padding:10px;
-  background:#fff;
-  border:1px solid #ddd;
-  border-radius:15px;
-  box-shadow:0 18px 40px rgba(0,0,0,.13);
-  transition:transform .3s ease,box-shadow .3s ease;
-}
-
-.portrait-card:hover {
-  transform:translateY(-6px);
-  box-shadow:0 22px 45px rgba(0,0,0,.17);
-}
-
-.portrait-card .profile-photo {
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
-  border-radius:8px;
-  background:#fff;
-}
-
-.portrait-card figcaption {
-  padding:12px 2px 4px;
-  text-align:center;
-  color:#333;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.5px;
-}
-
-/* ABOUT */
-
-.about-section {background:#fff;}
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:60px;
-}
-
-.about-copy {
-  color:#707070;
-  font-size:13px;
-  margin-top:16px;
-}
-
-.about-highlights {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-
-.highlight-card {
-  padding:25px;
-  background:#f7f7f7;
-  border:1px solid #e5e5e5;
-  border-radius:17px;
-  transition:.3s;
-}
-
-.highlight-card:hover {
-  transform:translateY(-5px);
-  box-shadow:var(--shadow);
-  border-color:#999;
-}
-
-.highlight-card i {
-  font-size:22px;
-  color:#333;
-  margin-bottom:12px;
-}
-
-.highlight-card h3 {
-  font-size:13px;
-  color:#111;
-  margin-bottom:6px;
-}
-
-.highlight-card p {
-  font-size:10px;
-  color:#707070;
-}
-
-/* EXPERIENCE */
-
-.experience-section {background:#f5f5f5;}
-
-.experience-list {
-  max-width:920px;
-  margin:auto;
-  display:grid;
-  gap:19px;
-}
-
-.experience-card {
-  background:white;
-  border:1px solid #e2e2e2;
-  border-radius:18px;
-  padding:28px 31px;
-  position:relative;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.experience-card::before {
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  bottom:0;
-  width:4px;
-  background:linear-gradient(#111,#aaa);
-}
-
-.experience-card:hover {
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-}
-
-.experience-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:16px;
-}
-
-.experience-card h3 {
-  font-family:'Playfair Display',serif;
-  color:#111;
-  font-size:18px;
-  line-height:1.4;
-}
-
-.company {
-  color:#555;
-  font-size:11px;
-  font-weight:700;
-  margin-top:5px;
-}
-
-.date {
-  background:#eee;
-  color:#333;
-  padding:7px 12px;
-  border-radius:30px;
-  font-size:9px;
-  font-weight:700;
-}
-
-.experience-card ul {
-  padding-left:18px;
-  color:#707070;
-  font-size:11px;
-}
-
-.experience-card li {padding:3px 0;}
-
-/* SKILLS */
-
-.skills-section {background:white;}
-
-.skills-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-
-.skill-card {
-  padding:24px;
-  background:#f7f7f7;
-  border:1px solid #e2e2e2;
-  border-radius:17px;
-  transition:.3s;
-}
-
-.skill-card:hover {
-  transform:translateY(-5px);
-  box-shadow:var(--shadow);
-}
-
-.skill-title {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin-bottom:16px;
-}
-
-.skill-title i {
-  width:39px;
-  height:39px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:#eaeaea;
-  color:#222;
-}
-
-.skill-title h3 {
-  font-size:12px;
-  color:#111;
-}
-
-.tags {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
-
-.tag {
-  padding:7px 10px;
-  border:1px solid #ddd;
-  border-radius:7px;
-  background:white;
-  color:#444;
-  font-size:9px;
-  font-weight:600;
-}
-
-/* EDUCATION */
-
-.education-section {background:#f5f5f5;}
-
-.education-card {
-  max-width:740px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:22px;
-  padding:30px;
-  border:1px solid #e2e2e2;
-  border-radius:18px;
-  background:white;
-  box-shadow:var(--shadow);
-}
-
-.education-icon {
-  width:62px;
-  height:62px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:17px;
-  background:#eee;
-  color:#222;
-  font-size:24px;
-}
-
-.education-card h3 {
-  font-family:'Playfair Display',serif;
-  color:#111;
-  font-size:18px;
-  margin-bottom:5px;
-}
-
-.education-card p {
-  color:#707070;
-  font-size:11px;
-}
-
-/* CONTACT */
-
-.contact-section {
-  background:
-    radial-gradient(circle at 10% 10%,rgba(0,0,0,.045),transparent 32%),
-    radial-gradient(circle at 90% 90%,rgba(0,0,0,.025),transparent 30%),
-    #f8f8f8;
-}
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
-  margin-top:40px;
-}
-
-.contact-details {
-  display:grid;
-  gap:13px;
-}
-
-.contact-item {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:17px;
-  background:white;
-  border:1px solid #e2e2e2;
-  border-radius:13px;
-}
-
-.contact-item i {
-  width:43px;
-  height:43px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:#eee;
-  color:#222;
-}
-
-.contact-item small {
-  display:block;
-  font-size:9px;
-  color:#777;
-}
-
-.contact-item strong,
-.contact-item a {
-  font-size:11px;
-  overflow-wrap:anywhere;
-}
-
-.contact-item a:hover {color:#000;}
-
-.contact-message {
-  padding:32px;
-  background:white;
-  border:1px solid #e2e2e2;
-  border-radius:18px;
-  box-shadow:var(--shadow);
-}
-
-.contact-message h3 {
-  font-family:'Playfair Display',serif;
-  color:#111;
-  font-size:26px;
-  margin-bottom:12px;
-}
-
-.contact-message p {
-  color:#707070;
-  font-size:12px;
-  margin-bottom:22px;
-}
-
-.contact-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-/* FOOTER */
-
-footer {
-  padding:28px 0;
-  background:#111;
-  border-top:1px solid #333;
-}
-
-.footer-content {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.footer-content p {
-  color:#fff;
-  font-size:10px;
-}
-
-.footer-content strong {color:#fff;}
-
-.footer-social {
-  display:flex;
-  gap:9px;
-}
-
-.footer-social a {
-  width:35px;
-  height:35px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#333;
-  color:white;
-  transition:.3s;
-}
-
-.footer-social a:hover {
-  color:#111;
-  background:white;
-  transform:translateY(-3px);
-}
-
-/* WHATSAPP FLOATING BUTTON */
-
-.whatsapp-float {
-  position:fixed;
-  right:23px;
-  bottom:23px;
-  z-index:900;
-  width:53px;
-  height:53px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#222;
-  color:white;
-  font-size:25px;
-  box-shadow:0 8px 22px rgba(0,0,0,.16);
-  transition:.3s;
-}
-
-.whatsapp-float:hover {transform:scale(1.08);}
-
-/* ANIMATIONS */
-
-.reveal {
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:900px) {
-  .hero-grid,.about-grid {grid-template-columns:1fr;}
-  .hero-grid {gap:60px;}
-  .hero-image-area {max-width:390px;}
-  .skills-grid {grid-template-columns:repeat(2,1fr);}
-}
-
-@media(max-width:650px) {
-  .section {padding:75px 0;}
-
-  .menu-toggle {display:block;}
-
-  .nav-links {
-    position:absolute;
-    top:78px;
-    left:0;
-    right:0;
-    padding:22px 5%;
-    background:white;
-    border-bottom:1px solid #ddd;
-    display:none;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:19px;
-  }
-
-  .nav-links.active {display:flex;}
-
-  .hero {padding-top:125px;}
-  .hero h1 {font-size:53px;}
-
-  .about-highlights,
-  .skills-grid,
-  .contact-grid {grid-template-columns:1fr;}
-
-  .experience-card {padding:23px 21px;}
-  .education-card {align-items:flex-start;padding:23px;}
-
-  .footer-content {
-    flex-direction:column;
-    text-align:center;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    transition-duration:.01ms!important;
-  }
-
-  .reveal {
-    opacity:1;
-    transform:none;
-  }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:#fff;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+section{scroll-margin-top:90px}
+.section{padding:100px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;color:#555;font-size:10px;font-weight:700;margin-bottom:13px}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,48px);line-height:1.2;color:#111}
+.section-title span{color:#777}
+.section-subtitle{max-width:650px;margin:15px auto 0;font-size:13px;color:var(--gray)}
+
+header{position:fixed;inset:0 0 auto;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#111}
+.brand span{color:#888}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:11px;font-weight:700;color:#555;transition:.3s}
+.nav-links a:hover{color:#000}
+.nav-links .nav-cta{padding:11px 19px;color:#fff;background:#111;border-radius:30px}
+.nav-links .nav-cta:hover{background:#444;color:#fff}
+.menu-toggle{display:none;border:0;background:transparent;color:#111;font-size:23px;cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:30px;font-size:11px;font-weight:700;transition:.3s;cursor:pointer}
+.btn-primary{color:#fff;background:#111;box-shadow:0 9px 23px rgba(0,0,0,.16)}
+.btn-primary:hover{transform:translateY(-4px);background:#444}
+.btn-outline{background:#fff;border:1px solid #333;color:#222}
+.btn-outline:hover,.btn-light:hover{background:#eee;transform:translateY(-3px)}
+.btn-light{color:#222;background:#fff;border:1px solid #ddd}
+
+.hero{min-height:100vh;padding:145px 0 95px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 18%,rgba(0,0,0,.055),transparent 29%),radial-gradient(circle at 10% 90%,rgba(0,0,0,.035),transparent 28%),#fff}
+.hero::before,.hero::after{content:"";position:absolute;border:1px solid rgba(0,0,0,.09);border-radius:50%;pointer-events:none}
+.hero::before{width:400px;height:400px;right:-190px;top:100px}
+.hero::after{width:250px;height:250px;left:-130px;bottom:20px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:65px;position:relative;z-index:1}
+.hero-label{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;background:#fff;border:1px solid #ddd;border-radius:30px;color:#222;font-size:10px;font-weight:700;letter-spacing:1.5px;margin-bottom:24px}
+.hero-label i{color:#777}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(49px,6vw,78px);line-height:1.07;color:#080808;letter-spacing:-1px;margin-bottom:18px}
+.hero h1 span{color:#666}
+.hero-role{font-size:14px;font-weight:700;color:#333;margin-bottom:17px}
+.hero-description{color:var(--gray);font-size:13px;max-width:570px;margin-bottom:27px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:11px}
+.hero-social{display:flex;align-items:center;gap:14px;margin-top:27px}
+.hero-social span{font-size:10px;color:var(--gray);font-weight:700}
+.social-link{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#eee;color:#222;border:1px solid #ddd;transition:.3s}
+.social-link:hover{background:#111;color:#fff;transform:translateY(-3px)}
+.hero-image-area{position:relative;max-width:430px;width:100%;margin:auto}
+.photo-decoration{position:absolute;inset:17px -17px -17px 17px;border:2px solid #999;border-radius:190px 190px 28px 28px}
+.profile-photo{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border:10px solid #fff;border-radius:190px 190px 28px 28px;background:#eee;box-shadow:var(--shadow)}
+.photo-note{position:absolute;bottom:30px;left:-32px;padding:15px 20px;background:#fff;border:1px solid #ddd;border-radius:13px;box-shadow:var(--shadow)}
+.photo-note strong{display:block;font-family:'Playfair Display',serif;font-size:15px;color:#111}
+.photo-note small{font-size:9px;color:#555}
+.photo-flower{position:absolute;top:-26px;right:-20px;color:#777;font-size:45px}
+
+.about-section,.skills-section{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+.about-copy{color:var(--gray);font-size:13px;margin-top:16px}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.highlight-card{padding:25px;background:#f7f7f7;border:1px solid var(--border);border-radius:17px;transition:.3s}
+.highlight-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#999}
+.highlight-card i{font-size:22px;color:#333;margin-bottom:12px}
+.highlight-card h3{font-size:13px;color:#111;margin-bottom:6px}
+.highlight-card p{font-size:10px;color:var(--gray)}
+
+.experience-section,.education-section{background:#f5f5f5}
+.experience-list{max-width:920px;margin:auto;display:grid;gap:19px}
+.experience-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px 31px;position:relative;overflow:hidden;transition:.3s}
+.experience-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#111,#aaa)}
+.experience-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.experience-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.experience-card h3{font-family:'Playfair Display',serif;color:#111;font-size:18px;line-height:1.4}
+.company{color:#444;font-size:11px;font-weight:700;margin-top:5px}
+.date{background:#eee;color:#333;padding:7px 12px;border-radius:30px;font-size:9px;font-weight:700}
+.experience-card ul{padding-left:18px;color:var(--gray);font-size:11px}
+.experience-card li{padding:3px 0}
+
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.skill-card{padding:24px;background:#fafafa;border:1px solid var(--border);border-radius:17px;transition:.3s}
+.skill-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.skill-title{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.skill-title i{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#eee;color:#222}
+.skill-title h3{font-size:12px;color:#111}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{padding:7px 10px;border:1px solid #ddd;border-radius:7px;background:#fff;color:#444;font-size:9px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.tag img{width:15px;height:15px;object-fit:contain;filter:grayscale(1);opacity:.85}
+.tag i{font-size:14px;color:#444}
+.tag:hover{background:#eee;border-color:#aaa}
+
+.education-card{max-width:740px;margin:auto;display:flex;align-items:center;gap:22px;padding:30px;border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.education-icon{width:62px;height:62px;flex-shrink:0;display:grid;place-items:center;border-radius:17px;background:#eee;color:#222;font-size:24px}
+.education-card h3{font-family:'Playfair Display',serif;color:#111;font-size:18px;margin-bottom:5px}
+.education-card p{color:var(--gray);font-size:11px}
+
+.contact-section{background:radial-gradient(circle at 10% 10%,rgba(0,0,0,.045),transparent 32%),radial-gradient(circle at 90% 90%,rgba(0,0,0,.025),transparent 30%),#f8f8f8}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:40px}
+.contact-details{display:grid;gap:13px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:17px;background:#fff;border:1px solid var(--border);border-radius:13px}
+.contact-item i{width:43px;height:43px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#eee;color:#222}
+.contact-item small{display:block;font-size:9px;color:var(--gray)}
+.contact-item strong,.contact-item a{font-size:11px;overflow-wrap:anywhere}
+.contact-item a:hover{color:#000}
+.contact-message{padding:32px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.contact-message h3{font-family:'Playfair Display',serif;color:#111;font-size:26px;margin-bottom:12px}
+.contact-message p{color:var(--gray);font-size:12px;margin-bottom:22px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{padding:28px 0;background:#111;border-top:1px solid #333}
+.footer-content{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.footer-content p{color:#fff;font-size:10px}
+.footer-content strong{color:#fff}
+.footer-social{display:flex;gap:9px}
+.footer-social a{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#eee;color:#222;transition:.3s}
+.footer-social a:hover{color:#fff;background:#555;transform:translateY(-3px)}
+.whatsapp-float{position:fixed;right:23px;bottom:23px;z-index:900;width:53px;height:53px;display:grid;place-items:center;border-radius:50%;background:#222;color:#fff;font-size:25px;box-shadow:0 8px 22px rgba(0,0,0,.16);transition:.3s}
+.whatsapp-float:hover{transform:scale(1.08)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .hero-grid,.about-grid{grid-template-columns:1fr}
+ .hero-grid{gap:60px}
+ .hero-image-area{max-width:350px}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .section{padding:75px 0}
+ .menu-toggle{display:block}
+ .nav-links{position:absolute;top:78px;left:0;right:0;padding:22px 5%;background:#fff;border-bottom:1px solid var(--border);display:none;flex-direction:column;align-items:flex-start;gap:19px}
+ .nav-links.active{display:flex}
+ .hero{padding-top:125px}
+ .hero h1{font-size:53px}
+ .about-highlights,.skills-grid,.contact-grid{grid-template-columns:1fr}
+ .experience-card{padding:23px 21px}
+ .education-card{align-items:flex-start;padding:23px}
+ .photo-note{left:-10px}
+ .footer-content{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container navbar">
-    <a href="#home" class="brand">Marilou<span>.</span></a>
-
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation" aria-expanded="false">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact" class="nav-cta">Let's Connect</a>
-    </nav>
-  </div>
+ <div class="container navbar">
+  <a href="#home" class="brand">Marilou<span>.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+   <i class="fa-solid fa-bars"></i>
+  </button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#experience">Experience</a>
+   <a href="#skills">Skills</a>
+   <a href="#education">Education</a>
+   <a href="#contact" class="nav-cta">Let's Connect</a>
+  </nav>
+ </div>
 </header>
 
 <main>
-
-<!-- HERO -->
-
 <section class="hero" id="home">
-  <div class="container hero-grid">
-
-    <div class="reveal">
-      <div class="hero-label">
-        <i class="fa-solid fa-sparkles"></i>
-        PROFESSIONAL PORTFOLIO
-      </div>
-
-      <p class="eyebrow">Hello, I'm</p>
-
-      <h1>Marilou<br><span>Manumbale.</span></h1>
-
-      <p class="hero-role">
-        Onboarding Specialist | E-commerce Virtual Assistant |
-        Operations & Medical Customer Support
-      </p>
-
-      <p class="hero-description">
-        Experienced in administrative support, client coordination,
-        customer service, medical assistance, and e-commerce operations.
-        I am committed to maintaining accurate records, protecting
-        confidential information, meeting deadlines, and ensuring
-        efficient daily operations.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#contact" class="btn btn-primary">
-          <i class="fa-regular fa-envelope"></i>
-          Hire Me
-        </a>
-
-        <a href="Marilou-Manumbale-Resume.pdf"
-           class="btn btn-outline" download>
-          <i class="fa-solid fa-download"></i>
-          Download Resume
-        </a>
-      </div>
-
-      <div class="hero-social">
-        <span>CONNECT WITH ME</span>
-
-        <a class="social-link"
-           href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a class="social-link"
-           href="mailto:freelancer.marilou@gmail.com"
-           aria-label="Email">
-          <i class="fa-solid fa-envelope"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- ONLY THE BLACK SUIT PHOTO -->
-    <div class="hero-image-area reveal">
-      <figure class="portrait-card">
-        <img
-          src="./marilou-photo3.png"
-          alt="Marilou Manumbale wearing a black suit and holding a laptop"
-          class="profile-photo"
-          loading="eager">
-        <figcaption>Professional Virtual Assistant</figcaption>
-      </figure>
-    </div>
-
+ <div class="container hero-grid">
+  <div class="reveal">
+   <div class="hero-label"><i class="fa-solid fa-sparkles"></i> PROFESSIONAL PORTFOLIO</div>
+   <p class="eyebrow">Hello, I'm</p>
+   <h1>Marilou<br><span>Manumbale.</span></h1>
+   <p class="hero-role">Onboarding Specialist | E-commerce Virtual Assistant | Operations & Medical Customer Support</p>
+   <p class="hero-description">
+    Experienced in administrative support, client coordination, customer service, medical assistance, and e-commerce operations. I am committed to maintaining accurate records, protecting confidential information, meeting deadlines, and ensuring efficient daily operations.
+   </p>
+   <div class="hero-buttons">
+    <a href="#contact" class="btn btn-primary"><i class="fa-regular fa-envelope"></i> Hire Me</a>
+    <a href="Marilou-Manumbale-Resume.pdf" class="btn btn-outline" download><i class="fa-solid fa-download"></i> Download Resume</a>
+   </div>
+   <div class="hero-social">
+    <span>CONNECT WITH ME</span>
+    <a class="social-link" href="https://www.linkedin.com/in/mariloumanumbalefreelancer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a class="social-link" href="mailto:freelancer.marilou@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+   </div>
   </div>
-</section>
 
-<!-- ABOUT -->
+  <div class="hero-image-area reveal">
+   <div class="photo-decoration"></div>
+   <!-- ONLY THE BLACK SUIT / LAPTOP PHOTO -->
+   <img src="./marilou-photo3.png" alt="Marilou Manumbale wearing a black suit and holding a laptop" class="profile-photo" loading="eager">
+   <div class="photo-note"><strong>Marilou Manumbale</strong><small>Virtual Assistant & Operations Support</small></div>
+  </div>
+ </div>
+</section>
 
 <section class="section about-section" id="about">
-  <div class="container about-grid">
-
-    <div class="reveal">
-      <p class="eyebrow">Get to know me</p>
-
-      <h2 class="section-title">
-        Dedicated, Organized & <span>Client-Focused.</span>
-      </h2>
-
-      <p class="about-copy">
-        Experienced Onboarding Specialist and Virtual Assistant with
-        a diverse background in administrative support, client
-        coordination, customer service, medical assistance, and
-        e-commerce operations.
-      </p>
-
-      <p class="about-copy">
-        Skilled in patient support, medical order processing,
-        HIPAA compliance, data entry, property onboarding,
-        order management, inventory tracking, and shipment coordination.
-      </p>
-
-      <p class="about-copy">
-        Proficient in Freshdesk, Zendesk, CRM management, document
-        management, and customer relationship management. Highly
-        organized, detail-oriented, and dependable, with strong
-        communication, problem-solving, and multitasking skills.
-      </p>
-    </div>
-
-    <div class="about-highlights reveal">
-
-      <div class="highlight-card">
-        <i class="fa-solid fa-building"></i>
-        <h3>Property Onboarding</h3>
-        <p>Property documentation, launch coordination, and client support.</p>
-      </div>
-
-      <div class="highlight-card">
-        <i class="fa-solid fa-headset"></i>
-        <h3>Customer Support</h3>
-        <p>Customer inquiries, order assistance, and issue resolution.</p>
-      </div>
-
-      <div class="highlight-card">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <h3>E-commerce Operations</h3>
-        <p>Order management, inventory tracking, and shipment coordination.</p>
-      </div>
-
-      <div class="highlight-card">
-        <i class="fa-solid fa-file-shield"></i>
-        <h3>Administrative Support</h3>
-        <p>Data entry, documentation, and confidential information handling.</p>
-      </div>
-
-    </div>
+ <div class="container about-grid">
+  <div class="reveal">
+   <p class="eyebrow">Get to know me</p>
+   <h2 class="section-title">Dedicated, Organized & <span>Client-Focused.</span></h2>
+   <p class="about-copy">Experienced Onboarding Specialist and Virtual Assistant with a diverse background in administrative support, client coordination, customer service, medical assistance, and e-commerce operations.</p>
+   <p class="about-copy">Skilled in patient support, medical order processing, HIPAA compliance, data entry, property onboarding, order management, inventory tracking, and shipment coordination.</p>
+   <p class="about-copy">Proficient in Freshdesk, Zendesk, CRM management, document management, and customer relationship management. Highly organized, detail-oriented, and dependable, with strong communication, problem-solving, and multitasking skills.</p>
   </div>
+  <div class="about-highlights reveal">
+   <div class="highlight-card"><i class="fa-solid fa-building"></i><h3>Property Onboarding</h3><p>Property documentation, launch coordination, and client support.</p></div>
+   <div class="highlight-card"><i class="fa-solid fa-headset"></i><h3>Customer Support</h3><p>Customer inquiries, order assistance, and issue resolution.</p></div>
+   <div class="highlight-card"><i class="fa-solid fa-cart-shopping"></i><h3>E-commerce Operations</h3><p>Order management, inventory tracking, and shipment coordination.</p></div>
+   <div class="highlight-card"><i class="fa-solid fa-file-shield"></i><h3>Administrative Support</h3><p>Data entry, documentation, and confidential information handling.</p></div>
+  </div>
+ </div>
 </section>
-
-<!-- EXPERIENCE -->
 
 <section class="section experience-section" id="experience">
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="eyebrow">Career journey</p>
-      <h2 class="section-title">Professional <span>Experience</span></h2>
-      <p class="section-subtitle">
-        A background in onboarding, medical customer support,
-        e-commerce operations, and administrative services.
-      </p>
-    </div>
-
-    <div class="experience-list">
-
-      <article class="experience-card reveal">
-        <div class="experience-top">
-          <div>
-            <h3>Property Onboarding Specialist / Customer Support</h3>
-            <p class="company">OurPetPolicy · Boise, ID</p>
-          </div>
-          <span class="date">March 2022 – November 2026</span>
-        </div>
-
-        <ul>
-          <li>Coordinated end-to-end property onboarding and ensured timely completion of launch requirements.</li>
-          <li>Reviewed and processed onboarding forms, agreements, and property documentation.</li>
-          <li>Verified property details, contact information, and system integration requirements.</li>
-          <li>Communicated with property managers, regional managers, and internal teams regarding onboarding progress.</li>
-          <li>Maintained accurate onboarding trackers, spreadsheets, and records.</li>
-          <li>Coordinated property launches, welcome emails, notifications, and registration materials.</li>
-          <li>Assisted with user account setup and access management.</li>
-          <li>Followed up on pending documents, incomplete requirements, and integration issues.</li>
-          <li>Provided client support and resolved onboarding inquiries efficiently.</li>
-        </ul>
-      </article>
-
-      <article class="experience-card reveal">
-        <div class="experience-top">
-          <div>
-            <h3>Medical Assistant Representative</h3>
-            <p class="company">Countrywide Medical · Houston, TX</p>
-          </div>
-          <span class="date">December 2018 – March 2022</span>
-        </div>
-
-        <ul>
-          <li>Responded to patient inquiries regarding medical supplies, providing accurate product information and addressing questions and concerns.</li>
-          <li>Processed patient refill requests and repeat orders, ensuring timely and efficient order fulfillment.</li>
-          <li>Introduced new medical products and explained their features, benefits, and proper use.</li>
-          <li>Maintained accurate patient records, order details, and customer information in the company database.</li>
-          <li>Recommended appropriate medical products based on patients' needs and requirements.</li>
-          <li>Built and maintained positive patient relationships through professional communication, active listening, and quality customer service.</li>
-          <li>Supported sales initiatives by identifying patient needs, recommending suitable products, and assisting with purchasing decisions.</li>
-          <li>Followed HIPAA regulations and company policies to protect patient confidentiality and ensure secure handling of sensitive medical information.</li>
-        </ul>
-      </article>
-
-      <article class="experience-card reveal">
-        <div class="experience-top">
-          <div>
-            <h3>Customer Service / Order Support Specialist</h3>
-            <p class="company">Curated · San Francisco, CA</p>
-          </div>
-          <span class="date">August 2016 – November 2018</span>
-        </div>
-
-        <ul>
-          <li>Reviewed and verified customer orders to ensure accurate and complete information before processing.</li>
-          <li>Managed customer inquiries and support tickets through Freshdesk.</li>
-          <li>Handled order confirmations, modifications, invoices, payments, refunds, cancellations, and shipping concerns.</li>
-          <li>Monitored pending support tickets and followed up to ensure timely resolution.</li>
-          <li>Coordinated with warehouse teams regarding inventory, pre-orders, backorders, fulfillment, and shipping delays.</li>
-          <li>Provided updates on order status, product availability, and delivery tracking.</li>
-          <li>Maintained accurate ticket records and documented customer concerns.</li>
-        </ul>
-      </article>
-
-      <article class="experience-card reveal">
-        <div class="experience-top">
-          <div>
-            <h3>Amazon FBA / E-commerce Operations Specialist</h3>
-            <p class="company">Manitoba, Inc. · Canada</p>
-          </div>
-          <span class="date">January 2015 – July 2016</span>
-        </div>
-
-        <ul>
-          <li>Created and managed Amazon FBA shipment plans, including product quantities, carton dimensions, shipping methods, and logistics details.</li>
-          <li>Prepared and labeled inventory according to Amazon FBA requirements.</li>
-          <li>Conducted weekly Stock Transfer Analysis (STA) to monitor inventory movement and stock levels.</li>
-          <li>Coordinated with third-party warehouse partners regarding shipping labels, shipment details, and inventory deliveries.</li>
-          <li>Managed customer inquiries through Zendesk and provided timely support.</li>
-          <li>Monitored product reviews, addressed negative feedback, and maintained customer relationships.</li>
-          <li>Reviewed order history, verified order details, and confirmed Amazon FBA orders.</li>
-          <li>Processed customer refunds and coordinated product replacements.</li>
-          <li>Maintained accurate inventory records and updated stock information.</li>
-        </ul>
-      </article>
-
-    </div>
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">Career journey</p>
+   <h2 class="section-title">Professional <span>Experience</span></h2>
+   <p class="section-subtitle">A background in onboarding, medical customer support, e-commerce operations, and administrative services.</p>
   </div>
-</section>
+  <div class="experience-list">
+   <article class="experience-card reveal">
+    <div class="experience-top"><div><h3>Property Onboarding Specialist / Customer Support</h3><p class="company">OurPetPolicy · Boise, ID</p></div><span class="date">March 2022 – November 2026</span></div>
+    <ul>
+     <li>Coordinated end-to-end property onboarding and ensured timely completion of launch requirements.</li>
+     <li>Reviewed and processed onboarding forms, agreements, and property documentation.</li>
+     <li>Verified property details, contact information, and system integration requirements.</li>
+     <li>Communicated with property managers, regional managers, and internal teams regarding onboarding progress.</li>
+     <li>Maintained accurate onboarding trackers, spreadsheets, and records.</li>
+     <li>Coordinated property launches, welcome emails, notifications, and registration materials.</li>
+     <li>Assisted with user account setup and access management.</li>
+     <li>Followed up on pending documents, incomplete requirements, and integration issues.</li>
+     <li>Provided client support and resolved onboarding inquiries efficiently.</li>
+    </ul>
+   </article>
 
-<!-- SKILLS -->
+   <article class="experience-card reveal">
+    <div class="experience-top"><div><h3>Medical Assistant Representative</h3><p class="company">Countrywide Medical · Houston, TX</p></div><span class="date">December 2018 – March 2022</span></div>
+    <ul>
+     <li>Responded to patient inquiries regarding medical supplies, providing accurate product information and addressing questions and concerns.</li>
+     <li>Processed patient refill requests and repeat orders, ensuring timely and efficient order fulfillment.</li>
+     <li>Introduced new medical products and explained their features, benefits, and proper use.</li>
+     <li>Maintained accurate patient records, order details, and customer information in the company database.</li>
+     <li>Recommended appropriate medical products based on patients' needs and requirements.</li>
+     <li>Built and maintained positive patient relationships through professional communication, active listening, and quality customer service.</li>
+     <li>Supported sales initiatives by identifying patient needs, recommending suitable products, and assisting with purchasing decisions.</li>
+     <li>Followed HIPAA regulations and company policies to protect patient confidentiality and ensure secure handling of sensitive medical information.</li>
+    </ul>
+   </article>
+
+   <article class="experience-card reveal">
+    <div class="experience-top"><div><h3>Customer Service / Order Support Specialist</h3><p class="company">Curated · San Francisco, CA</p></div><span class="date">August 2016 – November 2018</span></div>
+    <ul>
+     <li>Reviewed and verified customer orders to ensure accurate and complete information before processing.</li>
+     <li>Managed customer inquiries and support tickets through Freshdesk.</li>
+     <li>Handled order confirmations, modifications, invoices, payments, refunds, cancellations, and shipping concerns.</li>
+     <li>Monitored pending support tickets and followed up to ensure timely resolution.</li>
+     <li>Coordinated with warehouse teams regarding inventory, pre-orders, backorders, fulfillment, and shipping delays.</li>
+     <li>Provided updates on order status, product availability, and delivery tracking.</li>
+     <li>Maintained accurate ticket records and documented customer concerns.</li>
+    </ul>
+   </article>
+
+   <article class="experience-card reveal">
+    <div class="experience-top"><div><h3>Amazon FBA / E-commerce Operations Specialist</h3><p class="company">Manitoba, Inc. · Canada</p></div><span class="date">January 2015 – July 2016</span></div>
+    <ul>
+     <li>Created and managed Amazon FBA shipment plans, including product quantities, carton dimensions, shipping methods, and logistics details.</li>
+     <li>Prepared and labeled inventory according to Amazon FBA requirements.</li>
+     <li>Conducted weekly Stock Transfer Analysis (STA) to monitor inventory movement and stock levels.</li>
+     <li>Coordinated with third-party warehouse partners regarding shipping labels, shipment details, and inventory deliveries.</li>
+     <li>Managed customer inquiries through Zendesk and provided timely support.</li>
+     <li>Monitored product reviews, addressed negative feedback, and maintained customer relationships.</li>
+     <li>Reviewed order history, verified order details, and confirmed Amazon FBA orders.</li>
+     <li>Processed customer refunds and coordinated product replacements.</li>
+     <li>Maintained accurate inventory records and updated stock information.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
 
 <section class="section skills-section" id="skills">
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="eyebrow">What I bring to the table</p>
-      <h2 class="section-title">Skills & <span>Technical Tools</span></h2>
-      <p class="section-subtitle">
-        Professional skills and tools listed in my resume.
-      </p>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill-card reveal">
-        <div class="skill-title">
-          <i class="fa-solid fa-briefcase"></i>
-          <h3>Administrative & Support</h3>
-        </div>
-        <div class="tags">
-          <span class="tag">Data Entry</span>
-          <span class="tag">Document Management</span>
-          <span class="tag">Database Updating</span>
-          <span class="tag">Account Management</span>
-          <span class="tag">Customer Support</span>
-          <span class="tag">Onboarding Coordination</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-title">
-          <i class="fa-solid fa-laptop"></i>
-          <h3>Productivity & Office Tools</h3>
-        </div>
-        <div class="tags">
-          <span class="tag">Microsoft Excel</span>
-          <span class="tag">Microsoft Word</span>
-          <span class="tag">Outlook</span>
-          <span class="tag">Google Sheets</span>
-          <span class="tag">Google Docs</span>
-          <span class="tag">Google Drive</span>
-          <span class="tag">Google Workspace</span>
-          <span class="tag">Canva</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-title">
-          <i class="fa-solid fa-database"></i>
-          <h3>CRM & Business Systems</h3>
-        </div>
-        <div class="tags">
-          <span class="tag">HubSpot</span>
-          <span class="tag">PropertyMe</span>
-          <span class="tag">VaultRE</span>
-          <span class="tag">Ignite</span>
-          <span class="tag">Inspection Express</span>
-          <span class="tag">Yardi</span>
-          <span class="tag">Monday.com</span>
-          <span class="tag">Zendesk</span>
-          <span class="tag">Freshdesk</span>
-          <span class="tag">ClickUp</span>
-          <span class="tag">Asana</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-title">
-          <i class="fa-solid fa-comments"></i>
-          <h3>Project & Communication Tools</h3>
-        </div>
-        <div class="tags">
-          <span class="tag">Zoom</span>
-          <span class="tag">Microsoft Teams</span>
-          <span class="tag">Slack</span>
-          <span class="tag">Discord</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-title">
-          <i class="fa-solid fa-calendar-check"></i>
-          <h3>Scheduling</h3>
-        </div>
-        <div class="tags">
-          <span class="tag">Calendly</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-title">
-          <i class="fa-solid fa-folder-open"></i>
-          <h3>Documentation</h3>
-        </div>
-        <div class="tags">
-          <span class="tag">DocuSign</span>
-          <span class="tag">Dropbox</span>
-        </div>
-      </div>
-
-    </div>
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">What I bring to the table</p>
+   <h2 class="section-title">Skills & <span>Technical Tools</span></h2>
+   <p class="section-subtitle">Professional skills and tools listed in my resume.</p>
   </div>
-</section>
 
-<!-- EDUCATION -->
+  <div class="skills-grid">
+   <div class="skill-card reveal">
+    <div class="skill-title"><i class="fa-solid fa-briefcase"></i><h3>Administrative & Support</h3></div>
+    <div class="tags">
+     <span class="tag">Data Entry</span><span class="tag">Document Management</span><span class="tag">Database Updating</span><span class="tag">Account Management</span><span class="tag">Customer Support</span><span class="tag">Onboarding Coordination</span>
+    </div>
+   </div>
+
+   <div class="skill-card reveal">
+    <div class="skill-title"><i class="fa-solid fa-laptop"></i><h3>Productivity & Office Tools</h3></div>
+    <div class="tags">
+     <span class="tag"><img src="https://cdn.simpleicons.org/microsoftexcel" alt="">Microsoft Excel</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/microsoftword" alt="">Microsoft Word</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/microsoftoutlook" alt="">Outlook</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/googlesheets" alt="">Google Sheets</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/googledocs" alt="">Google Docs</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/googledrive" alt="">Google Drive</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/googleworkspace" alt="">Google Workspace</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/canva" alt="">Canva</span>
+    </div>
+   </div>
+
+   <div class="skill-card reveal">
+    <div class="skill-title"><i class="fa-solid fa-database"></i><h3>CRM & Business Systems</h3></div>
+    <div class="tags">
+     <span class="tag"><img src="https://cdn.simpleicons.org/hubspot" alt="">HubSpot</span>
+     <span class="tag">PropertyMe</span><span class="tag">VaultRE</span><span class="tag">Ignite</span><span class="tag">Inspection Express</span><span class="tag">Yardi</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/mondaydotcom" alt="">Monday.com</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/zendesk" alt="">Zendesk</span>
+     <span class="tag">Freshdesk</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/clickup" alt="">ClickUp</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/asana" alt="">Asana</span>
+    </div>
+   </div>
+
+   <div class="skill-card reveal">
+    <div class="skill-title"><i class="fa-solid fa-comments"></i><h3>Project & Communication Tools</h3></div>
+    <div class="tags">
+     <span class="tag"><img src="https://cdn.simpleicons.org/zoom" alt="">Zoom</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/microsoftteams" alt="">Microsoft Teams</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/slack" alt="">Slack</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/discord" alt="">Discord</span>
+     <span class="tag"><i class="fa-solid fa-envelope"></i>Email Management Platforms</span>
+    </div>
+   </div>
+
+   <div class="skill-card reveal">
+    <div class="skill-title"><i class="fa-solid fa-calendar-check"></i><h3>Scheduling</h3></div>
+    <div class="tags">
+     <span class="tag"><img src="https://cdn.simpleicons.org/calendly" alt="">Calendly</span>
+    </div>
+   </div>
+
+   <div class="skill-card reveal">
+    <div class="skill-title"><i class="fa-solid fa-folder-open"></i><h3>Documentation</h3></div>
+    <div class="tags">
+     <span class="tag"><img src="https://cdn.simpleicons.org/docusign" alt="">DocuSign</span>
+     <span class="tag"><img src="https://cdn.simpleicons.org/dropbox" alt="">Dropbox</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 
 <section class="section education-section" id="education">
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="eyebrow">Academic background</p>
-      <h2 class="section-title">Education & <span>Background</span></h2>
-    </div>
-
-    <div class="education-card reveal">
-      <div class="education-icon">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-      <div>
-        <h3>Bachelor of Science in Information Management</h3>
-        <p>Adamson University · Ermita, Manila</p>
-      </div>
-    </div>
-
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">Academic background</p>
+   <h2 class="section-title">Education & <span>Background</span></h2>
   </div>
+  <div class="education-card reveal">
+   <div class="education-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+   <div><h3>Bachelor of Science in Information Management</h3><p>Adamson University · Ermita, Manila</p></div>
+  </div>
+ </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="section contact-section" id="contact">
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="eyebrow">Let's connect</p>
-      <h2 class="section-title">Let's Work <span>Together</span></h2>
-      <p class="section-subtitle">
-        Have a project, collaboration, or professional opportunity?
-        I would love to hear from you.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-details reveal">
-
-        <div class="contact-item">
-          <i class="fa-solid fa-envelope"></i>
-          <div>
-            <small>Email Address</small>
-            <a href="mailto:freelancer.marilou@gmail.com">
-              freelancer.marilou@gmail.com
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i class="fa-solid fa-phone"></i>
-          <div>
-            <small>Phone Number</small>
-            <a href="tel:+639276605373">+63 927 660 5373</a>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i class="fa-solid fa-location-dot"></i>
-          <div>
-            <small>Location</small>
-            <strong>Manila, Philippines</strong>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i class="fa-brands fa-linkedin-in"></i>
-          <div>
-            <small>LinkedIn Profile</small>
-            <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
-               target="_blank" rel="noopener noreferrer">
-              linkedin.com/in/mariloumanumbalefreelancer
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i class="fa-brands fa-whatsapp"></i>
-          <div>
-            <small>WhatsApp</small>
-            <a href="https://wa.me/639276605373"
-               target="_blank" rel="noopener noreferrer">
-              +63 927 660 5373
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i class="fa-brands fa-viber"></i>
-          <div>
-            <small>Viber</small>
-            <a href="viber://chat?number=%2B639276605373">
-              Chat on Viber
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i class="fa-brands fa-telegram"></i>
-          <div>
-            <small>Telegram</small>
-            <a href="https://t.me/mary_122116"
-               target="_blank" rel="noopener noreferrer">
-              @mary_122116
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="contact-message reveal">
-        <h3>Let's create something wonderful.</h3>
-
-        <p>
-          I am ready to bring my experience in onboarding,
-          e-commerce operations, medical customer support,
-          and administrative assistance to your team.
-        </p>
-
-        <div class="contact-actions">
-          <a href="mailto:freelancer.marilou@gmail.com?subject=Professional%20Opportunity"
-             class="btn btn-primary">
-            <i class="fa-regular fa-paper-plane"></i>
-            Send an Email
-          </a>
-
-          <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
-             target="_blank" rel="noopener noreferrer"
-             class="btn btn-outline">
-            <i class="fa-brands fa-linkedin"></i>
-            LinkedIn Profile
-          </a>
-        </div>
-
-        <div style="margin-top:17px;">
-          <a href="Marilou-Manumbale-Resume.pdf"
-             class="btn btn-light" download>
-            <i class="fa-solid fa-file-pdf"></i>
-            Download My Resume
-          </a>
-        </div>
-      </div>
-
-    </div>
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">Let's connect</p>
+   <h2 class="section-title">Let's Work <span>Together</span></h2>
+   <p class="section-subtitle">Have a project, collaboration, or professional opportunity? I would love to hear from you.</p>
   </div>
-</section>
 
+  <div class="contact-grid">
+   <div class="contact-details reveal">
+    <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><small>Email Address</small><a href="mailto:freelancer.marilou@gmail.com">freelancer.marilou@gmail.com</a></div></div>
+    <div class="contact-item"><i class="fa-solid fa-phone"></i><div><small>Phone Number</small><a href="tel:+639276605373">+63 927 660 5373</a></div></div>
+    <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><small>Location</small><strong>Manila, Philippines</strong></div></div>
+    <div class="contact-item"><i class="fa-brands fa-linkedin-in"></i><div><small>LinkedIn Profile</small><a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mariloumanumbalefreelancer</a></div></div>
+    <div class="contact-item"><i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><a href="https://wa.me/639276605373" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div></div>
+    <div class="contact-item"><i class="fa-brands fa-viber"></i><div><small>Viber</small><a href="viber://chat?number=%2B639276605373">+63 927 660 5373</a></div></div>
+    <div class="contact-item"><i class="fa-brands fa-telegram"></i><div><small>Telegram</small><a href="https://t.me/mary_122116" target="_blank" rel="noopener noreferrer">@mary_122116</a></div></div>
+   </div>
+
+   <div class="contact-message reveal">
+    <h3>Let's create something wonderful.</h3>
+    <p>I am ready to bring my experience in onboarding, e-commerce operations, medical customer support, and administrative assistance to your team.</p>
+    <div class="contact-actions">
+     <a href="mailto:freelancer.marilou@gmail.com?subject=Professional%20Opportunity" class="btn btn-primary"><i class="fa-regular fa-paper-plane"></i> Send an Email</a>
+     <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
+    </div>
+    <div style="margin-top:17px">
+     <a href="Marilou-Manumbale-Resume.pdf" class="btn btn-light" download><i class="fa-solid fa-file-pdf"></i> Download My Resume</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container footer-content">
-
-    <p>
-      © <span id="year"></span>
-      <strong>Marilou Manumbale</strong>. All rights reserved.
-    </p>
-
-    <p>Designed with elegance and professionalism.</p>
-
-    <div class="footer-social">
-      <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="LinkedIn">
-        <i class="fa-brands fa-linkedin-in"></i>
-      </a>
-
-      <a href="mailto:freelancer.marilou@gmail.com"
-         aria-label="Email">
-        <i class="fa-solid fa-envelope"></i>
-      </a>
-
-      <a href="https://t.me/mary_122116"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Telegram">
-        <i class="fa-brands fa-telegram"></i>
-      </a>
-    </div>
-
+ <div class="container footer-content">
+  <p>© <span id="year"></span> <strong>Marilou Manumbale</strong>. All rights reserved.</p>
+  <p>Designed with elegance and professionalism.</p>
+  <div class="footer-social">
+   <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+   <a href="mailto:freelancer.marilou@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+   <a href="https://t.me/mary_122116" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
   </div>
+ </div>
 </footer>
 
-<!-- WHATSAPP FLOATING BUTTON -->
-
-<a href="https://wa.me/639276605373"
-   class="whatsapp-float"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contact on WhatsApp">
-  <i class="fa-brands fa-whatsapp"></i>
-</a>
+<a href="https://wa.me/639276605373" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
 <script>
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
 
-// MOBILE NAVIGATION
-
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('active');
-
-  menuToggle.setAttribute('aria-expanded', isOpen);
-
-  menuToggle.innerHTML = isOpen
-    ? '<i class="fa-solid fa-xmark"></i>'
-    : '<i class="fa-solid fa-bars"></i>';
+menuToggle.addEventListener('click',()=>{
+ const isOpen=navLinks.classList.toggle('active');
+ menuToggle.setAttribute('aria-expanded',isOpen);
+ menuToggle.innerHTML=isOpen
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
 });
 
-// CLOSE MOBILE MENU AFTER CLICKING A LINK
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  });
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('active');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+ });
 });
 
-// AUTOMATIC COPYRIGHT YEAR
+document.getElementById('year').textContent=new Date().getFullYear();
 
-document.getElementById('year').textContent =
-  new Date().getFullYear();
-
-// SCROLL REVEAL ANIMATION
-
-if ('IntersectionObserver' in window) {
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('.reveal').forEach(element => {
-    observer.observe(element);
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+   }
   });
+ },{threshold:.12});
 
-} else {
-
-  document.querySelectorAll('.reveal').forEach(element => {
-    element.classList.add('visible');
-  });
-
+ document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
+}else{
+ document.querySelectorAll('.reveal').forEach(element=>element.classList.add('visible'));
 }
-
 </script>
-
 </body>
 </html>
