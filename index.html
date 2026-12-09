@@ -4,30 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Marilou Manumbale | Virtual Assistant Portfolio</title>
-
-<meta name="description" content="Professional portfolio of Marilou Manumbale, specializing in onboarding coordination, e-commerce operations, administrative support, and customer service.">
+<title>Marilou Manumbale | Professional Portfolio</title>
+<meta name="description" content="Marilou Manumbale — Onboarding Specialist, E-commerce Virtual Assistant, Operations and Medical Customer Support.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
-  --pink: #c77d91;
-  --pink-dark: #a95772;
-  --pink-light: #f6dfe5;
-  --rose: #e8b9c5;
+  --rose: #bd718b;
+  --rose-dark: #9e4e6b;
+  --rose-deep: #713b50;
+  --pink: #f5dce5;
+  --pink-soft: #fff0f4;
+  --pink-pale: #fff8fa;
+  --champagne: #d9bd91;
   --cream: #fffaf7;
   --white: #ffffff;
-  --text: #40333a;
-  --muted: #81727a;
-  --line: #f0dfe4;
-  --soft: #fff1f4;
-  --shadow: 0 15px 45px rgba(143, 85, 105, .10);
+  --text: #44343c;
+  --muted: #84747c;
+  --border: #f0dfe5;
+  --shadow: 0 18px 50px rgba(125, 66, 89, .10);
 }
 
 * {
@@ -39,15 +38,15 @@
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
   color: var(--text);
+  background: var(--cream);
   line-height: 1.7;
   overflow-x: hidden;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 button {
@@ -55,7 +54,7 @@ button {
 }
 
 .container {
-  width: min(1140px, 90%);
+  width: min(1160px, 90%);
   margin: auto;
 }
 
@@ -67,92 +66,94 @@ section {
   padding: 100px 0;
 }
 
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--rose-dark);
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
 .section-heading {
   text-align: center;
   margin-bottom: 48px;
 }
 
-.eyebrow {
-  color: var(--pink-dark);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
 .section-title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 47px);
+  font-size: clamp(34px, 5vw, 48px);
   line-height: 1.2;
-  color: var(--text);
+  color: var(--rose-deep);
 }
 
 .section-title span {
-  color: var(--pink-dark);
+  color: var(--rose);
 }
 
 .section-subtitle {
-  color: var(--muted);
-  max-width: 660px;
+  max-width: 650px;
   margin: 15px auto 0;
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--muted);
 }
+
+/* NAVIGATION */
 
 header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1000;
-  background: rgba(255,250,247,.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
+  background: rgba(255, 250, 247, .93);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
 }
 
 .navbar {
-  min-height: 76px;
+  min-height: 78px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
 }
 
 .brand {
   font-family: 'Playfair Display', serif;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 700;
-  color: var(--pink-dark);
+  color: var(--rose-dark);
 }
 
 .brand span {
-  color: var(--text);
+  color: var(--champagne);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 25px;
 }
 
 .nav-links a {
-  color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  transition: .25s;
+  color: var(--muted);
+  transition: .3s;
 }
 
 .nav-links a:hover {
-  color: var(--pink-dark);
+  color: var(--rose-dark);
 }
 
-.nav-links .nav-contact {
-  background: var(--pink-dark);
+.nav-links .nav-cta {
+  padding: 11px 19px;
   color: white;
-  padding: 10px 18px;
+  background: var(--rose-dark);
   border-radius: 30px;
 }
 
-.nav-links .nav-contact:hover {
-  background: var(--pink);
+.nav-links .nav-cta:hover {
+  background: var(--rose);
   color: white;
 }
 
@@ -160,83 +161,12 @@ header {
   display: none;
   border: 0;
   background: transparent;
-  color: var(--pink-dark);
+  color: var(--rose-dark);
   font-size: 23px;
   cursor: pointer;
 }
 
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 135px 0 85px;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 85% 20%, #f7e3e8 0, transparent 28%),
-    radial-gradient(circle at 8% 90%, #f9e8e7 0, transparent 28%),
-    var(--cream);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 65px;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  padding: 8px 15px;
-  color: var(--pink-dark);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 25px;
-}
-
-.hero-label i {
-  color: var(--pink);
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 6vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -1.5px;
-  margin-bottom: 20px;
-}
-
-.hero h1 span {
-  color: var(--pink-dark);
-}
-
-.hero-role {
-  color: var(--pink-dark);
-  font-weight: 700;
-  font-size: 16px;
-  margin-bottom: 18px;
-}
-
-.hero-description {
-  max-width: 590px;
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 28px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+/* BUTTONS */
 
 .btn {
   display: inline-flex;
@@ -245,31 +175,172 @@ header {
   gap: 9px;
   padding: 13px 21px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  transition: .3s;
+  transition: .3s ease;
+  cursor: pointer;
 }
 
 .btn-primary {
-  background: var(--pink-dark);
   color: white;
-  box-shadow: 0 8px 22px rgba(169,87,114,.18);
+  background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+  box-shadow: 0 9px 23px rgba(158, 78, 107, .20);
 }
 
 .btn-primary:hover {
-  background: var(--pink);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(169,87,114,.22);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(158, 78, 107, .25);
 }
 
 .btn-outline {
-  border: 1px solid var(--pink);
-  color: var(--pink-dark);
   background: white;
+  border: 1px solid var(--rose);
+  color: var(--rose-dark);
 }
 
 .btn-outline:hover {
-  background: var(--soft);
+  background: var(--pink-soft);
+  transform: translateY(-3px);
+}
+
+.btn-light {
+  color: var(--rose-dark);
+  background: white;
+  border: 1px solid var(--border);
+}
+
+.btn-light:hover {
+  transform: translateY(-3px);
+  background: var(--pink-soft);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  padding: 145px 0 95px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(245,220,229,.9), transparent 29%),
+    radial-gradient(circle at 10% 90%, rgba(255,235,240,.9), transparent 28%),
+    var(--cream);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(189,113,139,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 400px;
+  height: 400px;
+  right: -190px;
+  top: 100px;
+}
+
+.hero::after {
+  width: 250px;
+  height: 250px;
+  left: -130px;
+  bottom: 20px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--rose-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 24px;
+}
+
+.hero-label i {
+  color: var(--champagne);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(49px, 6vw, 78px);
+  line-height: 1.07;
+  color: var(--rose-deep);
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--rose);
+}
+
+.hero-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-dark);
+  margin-bottom: 17px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 570px;
+  margin-bottom: 27px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.hero-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 27px;
+}
+
+.hero-social span {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.social-link {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  color: var(--rose-dark);
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.social-link:hover {
+  background: var(--rose-dark);
+  color: white;
   transform: translateY(-3px);
 }
 
@@ -282,57 +353,56 @@ header {
 
 .photo-decoration {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 18px;
-  left: 18px;
-  border: 2px solid var(--rose);
-  border-radius: 190px 190px 25px 25px;
+  inset: 17px -17px -17px 17px;
+  border: 2px solid var(--champagne);
+  border-radius: 190px 190px 28px 28px;
 }
 
 .profile-photo {
+  position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  display: block;
   object-fit: cover;
   object-position: center top;
-  border-radius: 190px 190px 25px 25px;
-  border: 9px solid white;
+  border: 10px solid white;
+  border-radius: 190px 190px 28px 28px;
+  background: var(--pink);
   box-shadow: var(--shadow);
-  position: relative;
-  background: var(--pink-light);
 }
 
 .photo-note {
   position: absolute;
-  bottom: 28px;
-  left: -35px;
+  bottom: 30px;
+  left: -32px;
+  padding: 15px 20px;
   background: white;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 13px;
-  padding: 14px 19px;
   box-shadow: var(--shadow);
 }
 
 .photo-note strong {
   display: block;
   font-family: 'Playfair Display', serif;
-  font-size: 16px;
+  font-size: 15px;
+  color: var(--rose-deep);
 }
 
 .photo-note small {
-  color: var(--pink-dark);
-  font-size: 10px;
+  font-size: 9px;
+  color: var(--rose-dark);
 }
 
-.hero-flower {
+.photo-flower {
   position: absolute;
-  top: -24px;
-  right: -25px;
-  font-size: 47px;
-  color: var(--pink);
-  opacity: .65;
+  top: -26px;
+  right: -20px;
+  color: var(--champagne);
+  font-size: 45px;
 }
+
+/* ABOUT */
 
 .about-section {
   background: white;
@@ -340,15 +410,15 @@ header {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap: 60px;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
+  gap: 60px;
 }
 
 .about-copy {
   color: var(--muted);
-  font-size: 14px;
-  margin-top: 17px;
+  font-size: 13px;
+  margin-top: 16px;
 }
 
 .about-highlights {
@@ -358,10 +428,10 @@ header {
 }
 
 .highlight-card {
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
+  padding: 25px;
+  background: var(--pink-pale);
+  border: 1px solid var(--border);
+  border-radius: 17px;
   transition: .3s;
 }
 
@@ -372,51 +442,53 @@ header {
 }
 
 .highlight-card i {
-  color: var(--pink-dark);
   font-size: 22px;
-  margin-bottom: 13px;
+  color: var(--rose);
+  margin-bottom: 12px;
 }
 
 .highlight-card h3 {
-  font-size: 14px;
-  margin-bottom: 5px;
+  font-size: 13px;
+  color: var(--rose-deep);
+  margin-bottom: 6px;
 }
 
 .highlight-card p {
+  font-size: 10px;
   color: var(--muted);
-  font-size: 11px;
 }
 
+/* EXPERIENCE */
+
 .experience-section {
-  background: var(--cream);
+  background: var(--pink-pale);
 }
 
 .experience-list {
-  max-width: 900px;
+  max-width: 920px;
   margin: auto;
   display: grid;
-  gap: 20px;
+  gap: 19px;
 }
 
 .experience-card {
-  padding: 28px 31px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
   background: white;
-  box-shadow: 0 5px 22px rgba(143,85,105,.04);
-  transition: .3s;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 31px;
   position: relative;
   overflow: hidden;
+  transition: .3s;
 }
 
 .experience-card::before {
   content: "";
   position: absolute;
+  left: 0;
   top: 0;
   bottom: 0;
-  left: 0;
   width: 4px;
-  background: linear-gradient(var(--pink), var(--pink-light));
+  background: linear-gradient(var(--rose), var(--champagne));
 }
 
 .experience-card:hover {
@@ -430,40 +502,43 @@ header {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 17px;
+  margin-bottom: 16px;
 }
 
 .experience-card h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 19px;
+  color: var(--rose-deep);
+  font-size: 18px;
   line-height: 1.4;
 }
 
 .company {
-  color: var(--pink-dark);
-  font-size: 12px;
+  color: var(--rose-dark);
+  font-size: 11px;
   font-weight: 700;
   margin-top: 5px;
 }
 
 .date {
-  background: var(--soft);
-  color: var(--pink-dark);
-  border-radius: 30px;
+  background: var(--pink-soft);
+  color: var(--rose-dark);
   padding: 7px 12px;
-  font-size: 10px;
+  border-radius: 30px;
+  font-size: 9px;
   font-weight: 700;
 }
 
 .experience-card ul {
-  padding-left: 20px;
+  padding-left: 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .experience-card li {
   padding: 3px 0;
 }
+
+/* SKILLS */
 
 .skills-section {
   background: white;
@@ -476,10 +551,10 @@ header {
 }
 
 .skill-card {
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: 16px;
   padding: 24px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 17px;
   transition: .3s;
 }
 
@@ -492,53 +567,56 @@ header {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 17px;
+  margin-bottom: 16px;
 }
 
 .skill-title i {
-  width: 38px;
-  height: 38px;
+  width: 39px;
+  height: 39px;
   display: grid;
   place-items: center;
   border-radius: 12px;
-  color: var(--pink-dark);
-  background: var(--pink-light);
+  background: var(--pink);
+  color: var(--rose-dark);
 }
 
 .skill-title h3 {
-  font-size: 14px;
+  font-size: 12px;
+  color: var(--rose-deep);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .tag {
-  background: white;
-  border: 1px solid var(--line);
-  color: #78636d;
   padding: 7px 10px;
+  border: 1px solid var(--border);
   border-radius: 7px;
-  font-size: 10px;
+  background: white;
+  color: #806873;
+  font-size: 9px;
   font-weight: 600;
 }
 
+/* EDUCATION */
+
 .education-section {
-  background: var(--cream);
+  background: var(--pink-pale);
 }
 
 .education-card {
-  max-width: 720px;
+  max-width: 740px;
   margin: auto;
-  padding: 32px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 18px;
   display: flex;
   align-items: center;
   gap: 22px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: white;
   box-shadow: var(--shadow);
 }
 
@@ -548,28 +626,31 @@ header {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 18px;
-  background: var(--pink-light);
-  color: var(--pink-dark);
-  font-size: 25px;
+  border-radius: 17px;
+  background: var(--pink);
+  color: var(--rose-dark);
+  font-size: 24px;
 }
 
 .education-card h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 19px;
+  color: var(--rose-deep);
+  font-size: 18px;
   margin-bottom: 5px;
 }
 
 .education-card p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
+
+/* CONTACT */
 
 .contact-section {
   background:
-    radial-gradient(circle at 10% 10%, rgba(232,185,197,.24), transparent 30%),
-    radial-gradient(circle at 90% 90%, rgba(246,223,229,.8), transparent 35%),
-    #fff8f6;
+    radial-gradient(circle at 10% 10%, rgba(245,220,229,.8), transparent 32%),
+    radial-gradient(circle at 90% 90%, rgba(217,189,145,.15), transparent 30%),
+    var(--cream);
 }
 
 .contact-grid {
@@ -587,108 +668,120 @@ header {
 .contact-item {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   padding: 17px;
   background: white;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 13px;
 }
 
 .contact-item i {
-  width: 42px;
-  height: 42px;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 12px;
-  color: var(--pink-dark);
-  background: var(--soft);
+  background: var(--pink-soft);
+  color: var(--rose-dark);
 }
 
 .contact-item small {
   display: block;
+  font-size: 9px;
   color: var(--muted);
-  font-size: 10px;
 }
 
 .contact-item strong,
 .contact-item a {
-  font-size: 12px;
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
 
 .contact-item a:hover {
-  color: var(--pink-dark);
+  color: var(--rose-dark);
 }
 
 .contact-message {
-  padding: 33px;
+  padding: 32px;
   background: white;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: var(--shadow);
 }
 
 .contact-message h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
+  color: var(--rose-deep);
+  font-size: 26px;
   margin-bottom: 12px;
 }
 
 .contact-message p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   margin-bottom: 22px;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* FOOTER */
+
 footer {
-  padding: 26px 0;
+  padding: 28px 0;
   background: white;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .footer-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
   flex-wrap: wrap;
+  gap: 15px;
 }
 
 .footer-content p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .footer-content strong {
-  color: var(--pink-dark);
+  color: var(--rose-dark);
 }
 
 .footer-social {
   display: flex;
-  gap: 10px;
+  gap: 9px;
 }
 
 .footer-social a {
-  width: 34px;
-  height: 34px;
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--soft);
-  color: var(--pink-dark);
+  background: var(--pink-soft);
+  color: var(--rose-dark);
   transition: .3s;
 }
 
 .footer-social a:hover {
-  background: var(--pink-dark);
   color: white;
+  background: var(--rose-dark);
   transform: translateY(-3px);
 }
 
+/* WHATSAPP */
+
 .whatsapp-float {
   position: fixed;
-  bottom: 23px;
   right: 23px;
+  bottom: 23px;
   z-index: 900;
   width: 53px;
   height: 53px;
@@ -706,6 +799,8 @@ footer {
   transform: scale(1.08);
 }
 
+/* ANIMATIONS */
+
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -716,6 +811,8 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* RESPONSIVE */
 
 @media(max-width: 900px) {
   .hero-grid,
@@ -732,7 +829,7 @@ footer {
   }
 
   .skills-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -747,12 +844,12 @@ footer {
 
   .nav-links {
     position: absolute;
-    top: 76px;
+    top: 78px;
     left: 0;
     right: 0;
     padding: 22px 5%;
     background: var(--cream);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border);
     display: none;
     flex-direction: column;
     align-items: flex-start;
@@ -768,7 +865,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: 51px;
+    font-size: 53px;
   }
 
   .about-highlights,
@@ -778,7 +875,7 @@ footer {
   }
 
   .experience-card {
-    padding: 24px 21px;
+    padding: 23px 21px;
   }
 
   .education-card {
@@ -802,7 +899,6 @@ footer {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
   }
 
   .reveal {
@@ -818,12 +914,10 @@ footer {
 <header>
   <div class="container navbar">
 
-    <a href="#home" class="brand">
-      Marilou<span>.</span>
-    </a>
+    <a href="#home" class="brand">Marilou<span>.</span></a>
 
     <button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation" aria-expanded="false">
+      aria-label="Toggle navigation" aria-expanded="false">
       <i class="fa-solid fa-bars"></i>
     </button>
 
@@ -833,7 +927,7 @@ footer {
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
-      <a href="#contact" class="nav-contact">Let's Connect</a>
+      <a href="#contact" class="nav-cta">Let's Connect</a>
     </nav>
 
   </div>
@@ -846,64 +940,77 @@ footer {
 <section class="hero" id="home">
   <div class="container hero-grid">
 
-    <div class="hero-content reveal">
+    <div class="reveal">
 
       <div class="hero-label">
-        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-sparkles"></i>
         PROFESSIONAL PORTFOLIO
       </div>
 
       <p class="eyebrow">Hello, I'm</p>
 
-      <h1>
-        Marilou<br>
-        <span>Manumbale.</span>
-      </h1>
+      <h1>Marilou<br><span>Manumbale.</span></h1>
 
       <p class="hero-role">
-        Onboarding Specialist | E-commerce Virtual Assistant
+        Onboarding Specialist | E-commerce Virtual Assistant |
+        Operations & Medical Customer Support
       </p>
 
       <p class="hero-description">
-        Experienced in property onboarding, administrative support,
+        Experienced in administrative support, client coordination,
         customer service, medical assistance, and e-commerce operations.
-        I am committed to delivering organized workflows, accurate
-        documentation, and dependable professional support.
+        I am committed to maintaining accurate records, protecting
+        confidential information, meeting deadlines, and ensuring
+        efficient daily operations.
       </p>
 
-      <div class="buttons">
+      <div class="hero-buttons">
         <a href="#contact" class="btn btn-primary">
           <i class="fa-regular fa-envelope"></i>
-          Contact Me
+          Hire Me
         </a>
 
-        <a href="#experience" class="btn btn-outline">
-          View My Experience
-          <i class="fa-solid fa-arrow-down"></i>
+        <a href="Marilou-Manumbale-Resume.pdf"
+           class="btn btn-outline" download>
+          <i class="fa-solid fa-download"></i>
+          Download Resume
+        </a>
+      </div>
+
+      <div class="hero-social">
+        <span>CONNECT WITH ME</span>
+
+        <a class="social-link"
+           href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="LinkedIn profile">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a class="social-link"
+           href="mailto:freelancer.marilou@gmail.com"
+           aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
 
     </div>
 
     <div class="hero-image-area reveal">
-
       <div class="photo-decoration"></div>
 
-      <img
-        src="marilou-photo.jpg"
-        alt="Marilou Manumbale"
-        class="profile-photo"
-      >
+      <img src="marilou-photo.jpg"
+           alt="Marilou Manumbale"
+           class="profile-photo">
 
       <div class="photo-note">
         <strong>Marilou Manumbale</strong>
-        <small>Virtual Assistant & Operations Support</small>
+        <small>Professional Virtual Assistant</small>
       </div>
 
-      <div class="hero-flower">
+      <div class="photo-flower">
         <i class="fa-solid fa-spa"></i>
       </div>
-
     </div>
 
   </div>
@@ -915,31 +1022,30 @@ footer {
   <div class="container about-grid">
 
     <div class="reveal">
-      <p class="eyebrow">A little about me</p>
+      <p class="eyebrow">Get to know me</p>
 
       <h2 class="section-title">
-        Professional, Organized & <span>Dedicated.</span>
+        Dedicated, Organized & <span>Client-Focused.</span>
       </h2>
 
       <p class="about-copy">
-        I am an experienced Onboarding Specialist and Virtual Assistant
-        with a diverse background in administrative support, client
+        Experienced Onboarding Specialist and Virtual Assistant with
+        a diverse background in administrative support, client
         coordination, customer service, medical assistance, and
         e-commerce operations.
       </p>
 
       <p class="about-copy">
-        My professional experience includes patient support, medical
-        order processing, HIPAA compliance, data entry, property
-        onboarding, order management, inventory tracking, and
-        shipment coordination.
+        Skilled in patient support, medical order processing,
+        HIPAA compliance, data entry, property onboarding,
+        order management, inventory tracking, and shipment coordination.
       </p>
 
       <p class="about-copy">
-        I am proficient in customer support platforms, CRM management,
-        document management, and customer relationship management.
-        I value accurate records, confidentiality, communication,
-        problem-solving, and efficient daily operations.
+        Proficient in Freshdesk, Zendesk, CRM management, document
+        management, and customer relationship management. Highly
+        organized, detail-oriented, and dependable, with strong
+        communication, problem-solving, and multitasking skills.
       </p>
     </div>
 
@@ -948,29 +1054,28 @@ footer {
       <div class="highlight-card">
         <i class="fa-solid fa-building"></i>
         <h3>Property Onboarding</h3>
-        <p>Property documentation, launch coordination, and client communication.</p>
+        <p>Property documentation, launch coordination, and client support.</p>
       </div>
 
       <div class="highlight-card">
         <i class="fa-solid fa-headset"></i>
         <h3>Customer Support</h3>
-        <p>Customer inquiries, ticket management, and issue resolution.</p>
+        <p>Customer inquiries, order assistance, and issue resolution.</p>
       </div>
 
       <div class="highlight-card">
         <i class="fa-solid fa-cart-shopping"></i>
         <h3>E-commerce Operations</h3>
-        <p>Order processing, inventory tracking, and shipment coordination.</p>
+        <p>Order management, inventory tracking, and shipment coordination.</p>
       </div>
 
       <div class="highlight-card">
         <i class="fa-solid fa-file-shield"></i>
         <h3>Administrative Support</h3>
-        <p>Data entry, account management, and document verification.</p>
+        <p>Data entry, documentation, and confidential information handling.</p>
       </div>
 
     </div>
-
   </div>
 </section>
 
@@ -980,20 +1085,17 @@ footer {
   <div class="container">
 
     <div class="section-heading">
-      <p class="eyebrow">My career journey</p>
-      <h2 class="section-title">
-        Professional <span>Experience</span>
-      </h2>
+      <p class="eyebrow">Career journey</p>
+      <h2 class="section-title">Professional <span>Experience</span></h2>
       <p class="section-subtitle">
-        My professional background across property onboarding,
-        medical support, customer service, and e-commerce operations.
+        A background in onboarding, medical customer support,
+        e-commerce operations, and administrative services.
       </p>
     </div>
 
     <div class="experience-list">
 
       <article class="experience-card reveal">
-
         <div class="experience-top">
           <div>
             <h3>Property Onboarding Specialist / Customer Support</h3>
@@ -1013,11 +1115,9 @@ footer {
           <li>Followed up on pending documents, incomplete requirements, and integration issues.</li>
           <li>Provided client support and resolved onboarding inquiries efficiently.</li>
         </ul>
-
       </article>
 
       <article class="experience-card reveal">
-
         <div class="experience-top">
           <div>
             <h3>Medical Assistant Representative</h3>
@@ -1027,20 +1127,18 @@ footer {
         </div>
 
         <ul>
-          <li>Responded to patient inquiries regarding medical supplies, providing product information and addressing questions.</li>
-          <li>Processed patient refill requests and repeat orders.</li>
+          <li>Responded to patient inquiries regarding medical supplies, providing accurate product information and addressing questions and concerns.</li>
+          <li>Processed patient refill requests and repeat orders, ensuring timely and efficient order fulfillment.</li>
           <li>Introduced new medical products and explained their features, benefits, and proper use.</li>
-          <li>Maintained accurate patient records, order details, and customer information.</li>
+          <li>Maintained accurate patient records, order details, and customer information in the company database.</li>
           <li>Recommended appropriate medical products based on patients' needs and requirements.</li>
-          <li>Built positive patient relationships through professional communication and active listening.</li>
-          <li>Supported sales initiatives by identifying patient needs and assisting with purchasing decisions.</li>
-          <li>Followed HIPAA regulations and company policies to protect patient confidentiality.</li>
+          <li>Built and maintained positive patient relationships through professional communication, active listening, and quality customer service.</li>
+          <li>Supported sales initiatives by identifying patient needs, recommending suitable products, and assisting with purchasing decisions.</li>
+          <li>Followed HIPAA regulations and company policies to protect patient confidentiality and ensure secure handling of sensitive medical information.</li>
         </ul>
-
       </article>
 
       <article class="experience-card reveal">
-
         <div class="experience-top">
           <div>
             <h3>Customer Service / Order Support Specialist</h3>
@@ -1058,11 +1156,9 @@ footer {
           <li>Provided updates on order status, product availability, and delivery tracking.</li>
           <li>Maintained accurate ticket records and documented customer concerns.</li>
         </ul>
-
       </article>
 
       <article class="experience-card reveal">
-
         <div class="experience-top">
           <div>
             <h3>Amazon FBA / E-commerce Operations Specialist</h3>
@@ -1082,7 +1178,6 @@ footer {
           <li>Processed customer refunds and coordinated product replacements.</li>
           <li>Maintained accurate inventory records and updated stock information.</li>
         </ul>
-
       </article>
 
     </div>
@@ -1095,12 +1190,10 @@ footer {
   <div class="container">
 
     <div class="section-heading">
-      <p class="eyebrow">Professional capabilities</p>
-      <h2 class="section-title">
-        Skills & <span>Technical Tools</span>
-      </h2>
+      <p class="eyebrow">What I bring to the table</p>
+      <h2 class="section-title">Skills & <span>Technical Tools</span></h2>
       <p class="section-subtitle">
-        Skills and platforms identified in my professional resume.
+        Professional skills and tools listed in my resume.
       </p>
     </div>
 
@@ -1109,7 +1202,7 @@ footer {
       <div class="skill-card reveal">
         <div class="skill-title">
           <i class="fa-solid fa-briefcase"></i>
-          <h3>Administrative Support</h3>
+          <h3>Administrative & Support</h3>
         </div>
         <div class="tags">
           <span class="tag">Data Entry</span>
@@ -1124,7 +1217,7 @@ footer {
       <div class="skill-card reveal">
         <div class="skill-title">
           <i class="fa-solid fa-laptop"></i>
-          <h3>Office & Productivity</h3>
+          <h3>Productivity & Office Tools</h3>
         </div>
         <div class="tags">
           <span class="tag">Microsoft Excel</span>
@@ -1144,8 +1237,6 @@ footer {
           <h3>CRM & Business Systems</h3>
         </div>
         <div class="tags">
-          <span class="tag">Freshdesk</span>
-          <span class="tag">Zendesk</span>
           <span class="tag">HubSpot</span>
           <span class="tag">PropertyMe</span>
           <span class="tag">VaultRE</span>
@@ -1153,6 +1244,8 @@ footer {
           <span class="tag">Inspection Express</span>
           <span class="tag">Yardi</span>
           <span class="tag">Monday.com</span>
+          <span class="tag">Zendesk</span>
+          <span class="tag">Freshdesk</span>
           <span class="tag">ClickUp</span>
           <span class="tag">Asana</span>
         </div>
@@ -1161,7 +1254,7 @@ footer {
       <div class="skill-card reveal">
         <div class="skill-title">
           <i class="fa-solid fa-comments"></i>
-          <h3>Communication Tools</h3>
+          <h3>Project & Communication Tools</h3>
         </div>
         <div class="tags">
           <span class="tag">Zoom</span>
@@ -1175,13 +1268,10 @@ footer {
       <div class="skill-card reveal">
         <div class="skill-title">
           <i class="fa-solid fa-calendar-check"></i>
-          <h3>Scheduling & Organization</h3>
+          <h3>Scheduling</h3>
         </div>
         <div class="tags">
           <span class="tag">Calendly</span>
-          <span class="tag">Task Management</span>
-          <span class="tag">Time Management</span>
-          <span class="tag">Attention to Detail</span>
         </div>
       </div>
 
@@ -1193,8 +1283,6 @@ footer {
         <div class="tags">
           <span class="tag">DocuSign</span>
           <span class="tag">Dropbox</span>
-          <span class="tag">Document Processing</span>
-          <span class="tag">Document Verification</span>
         </div>
       </div>
 
@@ -1209,16 +1297,13 @@ footer {
 
     <div class="section-heading">
       <p class="eyebrow">Academic background</p>
-      <h2 class="section-title">
-        Education & <span>Background</span>
-      </h2>
+      <h2 class="section-title">Education & <span>Background</span></h2>
     </div>
 
     <div class="education-card reveal">
       <div class="education-icon">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
-
       <div>
         <h3>Bachelor of Science in Information Management</h3>
         <p>Adamson University · Ermita, Manila</p>
@@ -1235,12 +1320,10 @@ footer {
 
     <div class="section-heading">
       <p class="eyebrow">Let's connect</p>
-      <h2 class="section-title">
-        Let's Work <span>Together</span>
-      </h2>
+      <h2 class="section-title">Let's Work <span>Together</span></h2>
       <p class="section-subtitle">
-        For professional inquiries and opportunities, please feel
-        free to contact me through the details below.
+        Have a project, collaboration, or professional opportunity?
+        I would love to hear from you.
       </p>
     </div>
 
@@ -1262,9 +1345,7 @@ footer {
           <i class="fa-solid fa-phone"></i>
           <div>
             <small>Phone Number</small>
-            <a href="tel:+639276605373">
-              +63 927 660 5373
-            </a>
+            <a href="tel:+639276605373">+63 927 660 5373</a>
           </div>
         </div>
 
@@ -1276,31 +1357,59 @@ footer {
           </div>
         </div>
 
+        <div class="contact-item">
+          <i class="fa-brands fa-linkedin-in"></i>
+          <div>
+            <small>LinkedIn Profile</small>
+            <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
+               target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/mariloumanumbalefreelancer
+            </a>
+          </div>
+        </div>
+
       </div>
 
       <div class="contact-message reveal">
-        <h3>Have a project or opportunity?</h3>
+        <h3>Let's create something wonderful.</h3>
 
         <p>
-          I welcome professional conversations about property
-          onboarding, virtual assistance, e-commerce operations,
-          administrative support, and customer service.
+          I am ready to bring my experience in onboarding,
+          e-commerce operations, medical customer support,
+          and administrative assistance to your team.
         </p>
 
-        <a
-          href="mailto:freelancer.marilou@gmail.com?subject=Professional%20Opportunity"
-          class="btn btn-primary">
-          <i class="fa-regular fa-paper-plane"></i>
-          Send an Email
-        </a>
+        <div class="contact-actions">
+          <a href="mailto:freelancer.marilou@gmail.com?subject=Professional%20Opportunity"
+             class="btn btn-primary">
+            <i class="fa-regular fa-paper-plane"></i>
+            Send an Email
+          </a>
+
+          <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-outline">
+            <i class="fa-brands fa-linkedin"></i>
+            LinkedIn Profile
+          </a>
+        </div>
+
+        <div style="margin-top:17px;">
+          <a href="Marilou-Manumbale-Resume.pdf"
+             class="btn btn-light" download>
+            <i class="fa-solid fa-file-pdf"></i>
+            Download My Resume
+          </a>
+        </div>
       </div>
 
     </div>
-
   </div>
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container footer-content">
@@ -1310,29 +1419,29 @@ footer {
       <strong>Marilou Manumbale</strong>. All rights reserved.
     </p>
 
-    <p>Designed with care and professionalism.</p>
+    <p>Designed with elegance and professionalism.</p>
 
     <div class="footer-social">
-      <a href="mailto:freelancer.marilou@gmail.com" aria-label="Email Marilou">
-        <i class="fa-solid fa-envelope"></i>
+      <a href="https://www.linkedin.com/in/mariloumanumbalefreelancer/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
       </a>
 
-      <a href="https://wa.me/639276605373"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="WhatsApp Marilou">
-        <i class="fa-brands fa-whatsapp"></i>
+      <a href="mailto:freelancer.marilou@gmail.com"
+         aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
       </a>
     </div>
 
   </div>
 </footer>
 
-<a
-  href="https://wa.me/639276605373"
-  class="whatsapp-float"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Contact Marilou on WhatsApp">
+<a href="https://wa.me/639276605373"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact on WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 
@@ -1341,11 +1450,11 @@ const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
 menuToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('active');
+  const isOpen = navLinks.classList.toggle('active');
 
-  menuToggle.setAttribute('aria-expanded', open);
+  menuToggle.setAttribute('aria-expanded', isOpen);
 
-  menuToggle.innerHTML = open
+  menuToggle.innerHTML = isOpen
     ? '<i class="fa-solid fa-xmark"></i>'
     : '<i class="fa-solid fa-bars"></i>';
 });
@@ -1361,16 +1470,14 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 document.getElementById('year').textContent =
   new Date().getFullYear();
 
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
       observer.unobserve(entry.target);
     }
   });
-}, {
-  threshold: 0.12
-});
+}, { threshold: 0.12 });
 
 document.querySelectorAll('.reveal').forEach(element => {
   observer.observe(element);
