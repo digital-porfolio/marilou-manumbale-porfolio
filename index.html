@@ -999,9 +999,13 @@ footer {
     <div class="hero-image-area reveal">
       <div class="photo-decoration"></div>
 
-      <img src="marilou-photo.jpg"
-           alt="Marilou Manumbale"
-           class="profile-photo">
+      <!-- UPDATED PROFILE IMAGE -->
+      <img
+        src="./marilou-photo.png"
+        alt="Marilou Manumbale"
+        class="profile-photo"
+        loading="eager"
+      >
 
       <div class="photo-note">
         <strong>Marilou Manumbale</strong>
@@ -1437,6 +1441,8 @@ footer {
   </div>
 </footer>
 
+<!-- WHATSAPP FLOATING BUTTON -->
+
 <a href="https://wa.me/639276605373"
    class="whatsapp-float"
    target="_blank"
@@ -1446,6 +1452,9 @@ footer {
 </a>
 
 <script>
+
+// MOBILE NAVIGATION
+
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
@@ -1459,6 +1468,8 @@ menuToggle.addEventListener('click', () => {
     : '<i class="fa-solid fa-bars"></i>';
 });
 
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+
 document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('active');
@@ -1467,23 +1478,37 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   });
 });
 
+// AUTOMATIC COPYRIGHT YEAR
+
 document.getElementById('year').textContent =
   new Date().getFullYear();
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+// SCROLL REVEAL ANIMATION
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
+if ('IntersectionObserver' in window) {
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    element.classList.add('visible');
+  });
+
+}
+
 </script>
 
 </body>
 </html>
-<img src="marilou-photo.png" alt="Marilou Manumbale" class="profile-photo">
